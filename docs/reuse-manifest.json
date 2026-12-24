@@ -1,0 +1,535 @@
+[
+  {
+    "path": "web/src/utils/enum/dataSources.ts",
+    "source": "wren-ui/src/utils/enum/dataSources.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "f626610e21e018e6228de623b6d7a1133117f0d1dc537fda5aa123fed9b066c2",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "f626610e21e018e6228de623b6d7a1133117f0d1dc537fda5aa123fed9b066c2",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/diagram/customNode/utils.tsx",
+    "source": "wren-ui/src/components/diagram/customNode/utils.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "3b2ee69b228a849bdab14e80bdf81b7ddeb39aa4d6876f5549ae751f892b737d",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "893f6da7a7f261f2544a5b61a8ecbcdc703674d274abbe0b8c24892fc6029d2b",
+    "modified": true,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/components/code/SQLCodeBlock.tsx",
+    "source": "wren-ui/src/components/code/SQLCodeBlock.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "1e8395b69e27de7c795f3436fc15e98ba14e154d6af182021b18a92f429c8b19",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "1e8395b69e27de7c795f3436fc15e98ba14e154d6af182021b18a92f429c8b19",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/diagram/creator.ts",
+    "source": "wren-ui/src/utils/diagram/creator.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "cef17adee39fc3f6df5ee767d082c3a782e42b45fd544b4650bc3047cda85dbb",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "cef17adee39fc3f6df5ee767d082c3a782e42b45fd544b4650bc3047cda85dbb",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/PageLoading.tsx",
+    "source": "wren-ui/src/components/PageLoading.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "6c629d54110d4bc05746d891e02b1e7fc6b33c5861dbfeb88c49e8d7590363e9",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "85c21b9393a53ef0425dad83b124ec1aaea9ea80f2cc82d91234b07354f69c52",
+    "modified": true
+  },
+  {
+    "path": "web/src/utils/diagram/transformer.ts",
+    "source": "wren-ui/src/utils/diagram/transformer.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "b1cc8a88508f27353789908cc38bbaa263555e4604b60ba2497ca9bf570f1236",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "b1cc8a88508f27353789908cc38bbaa263555e4604b60ba2497ca9bf570f1236",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/modals/DeleteModal.tsx",
+    "source": "wren-ui/src/components/modals/DeleteModal.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "81e93c490bc3a5bb9e78ba41f022ffe5b26a8dd129a2264541a166d0a47f8774",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "81e93c490bc3a5bb9e78ba41f022ffe5b26a8dd129a2264541a166d0a47f8774",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/diagram/index.ts",
+    "source": "wren-ui/src/utils/diagram/index.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "128bdad9c9d8bbb9401b4f8246acda37a6bc891eebccea9cc33ec03e8214ca25",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "128bdad9c9d8bbb9401b4f8246acda37a6bc891eebccea9cc33ec03e8214ca25",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/layouts/PageLayout.tsx",
+    "source": "wren-ui/src/components/layouts/PageLayout.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "035fec630cc544640382151085bda707a1aa9fe845256e22d77d6e9889fa6d81",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "035fec630cc544640382151085bda707a1aa9fe845256e22d77d6e9889fa6d81",
+    "modified": false,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/utils/enum/dropdown.ts",
+    "source": "wren-ui/src/utils/enum/dropdown.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "d7ef84a08851564541bd70cfbb5a052ad79c028c14073a2af466e00227cc53be",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "d7ef84a08851564541bd70cfbb5a052ad79c028c14073a2af466e00227cc53be",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/icons.ts",
+    "source": "wren-ui/src/utils/icons.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "2066e02969d0cd8139f7bf9ef145d7e238b3db0538e7211d232072f89eae3ff4",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "954e6b215f1385d4de8b7a5c1609199c728ad944d40ae6919f53cc9ef0f8dd0f",
+    "modified": true
+  },
+  {
+    "path": "web/src/components/diagram/utils.ts",
+    "source": "wren-ui/src/components/diagram/utils.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "13f9bfd5c70c3b3a9fa028213d814b7f1322827897d9f6fc98ed7048e4efb7d3",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "13f9bfd5c70c3b3a9fa028213d814b7f1322827897d9f6fc98ed7048e4efb7d3",
+    "modified": false,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/utils/svgs/EditSVG.tsx",
+    "source": "wren-ui/src/utils/svgs/EditSVG.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "e507a929505e2744887dba7816fcc64643dd6aa4ac797cd01c5bffab31f6ce0a",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "e507a929505e2744887dba7816fcc64643dd6aa4ac797cd01c5bffab31f6ce0a",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/diagram/CustomDropdown.tsx",
+    "source": "wren-ui/src/components/diagram/CustomDropdown.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "5cb04a82c4d387af90a376d4e20d40e21efdf7c7a64f0dc5ec602d3f9dfa7cf7",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "5cb04a82c4d387af90a376d4e20d40e21efdf7c7a64f0dc5ec602d3f9dfa7cf7",
+    "modified": false,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/components/diagram/customNode/ModelNode.tsx",
+    "source": "wren-ui/src/components/diagram/customNode/ModelNode.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "468e07b52024beb5a517b89c54581345b213009fce49de054a250f9f41238c56",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "5da1886c6b7d8d1b6cb8da9fd13c557383f908ea701e0a83d7543ff3a0662fa3",
+    "modified": true,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/utils/enum/columnType.ts",
+    "source": "wren-ui/src/utils/enum/columnType.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "15b106ab1f8311768c1e44a50b5b12ac99a899258e570b4e7a1405194aa56e70",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "15b106ab1f8311768c1e44a50b5b12ac99a899258e570b4e7a1405194aa56e70",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/dataPreview/PreviewDataContent.tsx",
+    "source": "wren-ui/src/components/dataPreview/PreviewDataContent.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "afdc4d9ba854b4f515fb159da00dfafe633d6da3da474d7618ff19cd005462db",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "afdc4d9ba854b4f515fb159da00dfafe633d6da3da474d7618ff19cd005462db",
+    "modified": false,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/utils/enum/home.ts",
+    "source": "wren-ui/src/utils/enum/home.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "28f9eda8e6e4e882cf7070230b22ad7935b4331004dc68f2ec13b423a6248839",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "28f9eda8e6e4e882cf7070230b22ad7935b4331004dc68f2ec13b423a6248839",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/data/type/index.ts",
+    "source": "wren-ui/src/utils/data/type/index.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "76c2e19cc4b85a334c3b40da054bd7b36a4d02721a7c4ad00fdf6f2d93c477cf",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "76c2e19cc4b85a334c3b40da054bd7b36a4d02721a7c4ad00fdf6f2d93c477cf",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/enum/diagram.ts",
+    "source": "wren-ui/src/utils/enum/diagram.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "41d2c1548e7c0745856deead2866f363af4ae6d206a92d5734b7d295fc07268a",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "41d2c1548e7c0745856deead2866f363af4ae6d206a92d5734b7d295fc07268a",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/enum/settings.ts",
+    "source": "wren-ui/src/utils/enum/settings.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "32b806e13227137c1107874028cd061ef94512f91b8ea15d28bd8d1f5f8cadb1",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "32b806e13227137c1107874028cd061ef94512f91b8ea15d28bd8d1f5f8cadb1",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/enum/path.ts",
+    "source": "wren-ui/src/utils/enum/path.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "a3855b0b031f1c48cff41dc96b31e43b07194f69fd76cdbdc665b2e3d3fa8610",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "a3855b0b031f1c48cff41dc96b31e43b07194f69fd76cdbdc665b2e3d3fa8610",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/enum/setup.ts",
+    "source": "wren-ui/src/utils/enum/setup.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "d8aee240811b3951069039602e187a11d8566258dc329bfb4647d1de56410e11",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "d8aee240811b3951069039602e187a11d8566258dc329bfb4647d1de56410e11",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/code/BaseCodeBlock.tsx",
+    "source": "wren-ui/src/components/code/BaseCodeBlock.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "70070df4f6dbde88b5b0ee2ed6f177b0c3385d836c8247231a8e54ac6daf0c3e",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "70070df4f6dbde88b5b0ee2ed6f177b0c3385d836c8247231a8e54ac6daf0c3e",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/columnType.tsx",
+    "source": "wren-ui/src/utils/columnType.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "c193645f53457208367fefe918825be61c09214c7c2f465d84bc95b727b05b2f",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "c193645f53457208367fefe918825be61c09214c7c2f465d84bc95b727b05b2f",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/iteration.tsx",
+    "source": "wren-ui/src/utils/iteration.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "805062cb46accfdc1abee3a9f70fb3052aede9873f189be8abe564fa4ad57a92",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "805062cb46accfdc1abee3a9f70fb3052aede9873f189be8abe564fa4ad57a92",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/chart/index.tsx",
+    "source": "wren-ui/src/components/chart/index.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "e14572b54a6e095b1af2a501e6a1eebeadb86c5cfb8fdd88b4bb47189eb2ef7a",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "11ee078d34f8b62b26b8d6ac8c9acced40335150cefe9471aa9b14104b78ad0c",
+    "modified": true,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/utils/svgs/InstructionsSVG.tsx",
+    "source": "wren-ui/src/utils/svgs/InstructionsSVG.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "5f8a943b524c39f06e703c7f9c6d8aaf4066748b25d6319c67019afe43a02445",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "5f8a943b524c39f06e703c7f9c6d8aaf4066748b25d6319c67019afe43a02445",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/diagram/index.tsx",
+    "source": "wren-ui/src/components/diagram/index.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "d7bb621646597e70748231a4dd9065766d068d18a867ca19ec4ac39933b05f52",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "f33bb4fa9d3c760fe081273ad8598ed5724e9b5c0f77f51c26abbd65879690bf",
+    "modified": true,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/components/editor/AceEditor.tsx",
+    "source": "wren-ui/src/components/editor/AceEditor.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "6254fccaf6ec94473ba03f0ad8f96a06d9071979789f96cb48718714f85bf40f",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "b387b3835f3d0fc873a71ac6e76067f3002c313226f34f6a2a4a3459f94a605d",
+    "modified": true,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/components/ActionButton.tsx",
+    "source": "wren-ui/src/components/ActionButton.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "5f92d1bf9fbc7c415ecefebbb99dbd319b9a5c89f7500b8701821056dff07d54",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "5f92d1bf9fbc7c415ecefebbb99dbd319b9a5c89f7500b8701821056dff07d54",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/data/index.ts",
+    "source": "wren-ui/src/utils/data/index.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "08688b4a55fbd2426adff3d4711136d26444ef686ca3f81234a772ad1ccdd21c",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "08688b4a55fbd2426adff3d4711136d26444ef686ca3f81234a772ad1ccdd21c",
+    "modified": false
+  },
+  {
+    "path": "web/src/apollo/client/graphql/__types__.ts",
+    "source": "wren-ui/src/apollo/client/graphql/__types__.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "1b384aff4970d51678b2bbe9af0baac81b0a44e680d2614143e28ade4ae7b538",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "b18ff781d126d280ebc2caa235509c869333c0ba6cfbff1e903e650e20802797",
+    "modified": true
+  },
+  {
+    "path": "web/src/utils/data/type/modeling.ts",
+    "source": "wren-ui/src/utils/data/type/modeling.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "019fdfbb8c26c8c44251814c0f9c7c37894f337e755c801ebfb9fd350e9de2a6",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "019fdfbb8c26c8c44251814c0f9c7c37894f337e755c801ebfb9fd350e9de2a6",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/diagram/customNode/ViewNode.tsx",
+    "source": "wren-ui/src/components/diagram/customNode/ViewNode.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "8eb70816650da29cd81c2ae32c08e20a9523349c08aafe31ba64ad9a7881af6c",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "8eb70816650da29cd81c2ae32c08e20a9523349c08aafe31ba64ad9a7881af6c",
+    "modified": false,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/components/chart/handler.ts",
+    "source": "wren-ui/src/components/chart/handler.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "de332d24d87d7306850f84954f6ea1e9d1d8233e6b24156f4d68ace4909224fd",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "ae416803b76b3e5d3de02c5ab124d6c356304c0cc9076494791e054ddfaae7a1",
+    "modified": true,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/components/diagram/customEdge/ModelEdge.tsx",
+    "source": "wren-ui/src/components/diagram/customEdge/ModelEdge.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "0363b28be8ef897ad93138e4730b86ae31f2dbb169ba0cb16fb427213d47ae08",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "2972d81d7f4d639272fc4323769d81bcded8d8b49b33aa7d190c810c05f0d1a1",
+    "modified": true,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/components/diagram/customEdge/index.ts",
+    "source": "wren-ui/src/components/diagram/customEdge/index.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "3bc941b21906642c9facde76d56cf69dbc8391f6c9527e536b3bd9730334eeae",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "3bc941b21906642c9facde76d56cf69dbc8391f6c9527e536b3bd9730334eeae",
+    "modified": false,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/components/diagram/customNode/Column.tsx",
+    "source": "wren-ui/src/components/diagram/customNode/Column.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "4ebe15fa54eafcd74e3b44d7252111521b3aa48777adeca0ee974a7cff0994e3",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "4ebe15fa54eafcd74e3b44d7252111521b3aa48777adeca0ee974a7cff0994e3",
+    "modified": false,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/components/diagram/customNode/MarkerHandle.tsx",
+    "source": "wren-ui/src/components/diagram/customNode/MarkerHandle.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "e0cf3a5ad44b0171161df13a413a053c038bbb10e99c45c0c3a77dfdea52524d",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "e0cf3a5ad44b0171161df13a413a053c038bbb10e99c45c0c3a77dfdea52524d",
+    "modified": false,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/utils/enum/form.ts",
+    "source": "wren-ui/src/utils/enum/form.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "6de04b78d6e44d79ff624d7ee89daecffeb897b59574ffeba0bedd4fb55b5b47",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "6de04b78d6e44d79ff624d7ee89daecffeb897b59574ffeba0bedd4fb55b5b47",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/enum/modeling.ts",
+    "source": "wren-ui/src/utils/enum/modeling.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "ff34584af3eba885943068379913c3a2013a69d08268066ecf0178858a029a34",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "ff34584af3eba885943068379913c3a2013a69d08268066ecf0178858a029a34",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/ErrorCollapse.tsx",
+    "source": "wren-ui/src/components/ErrorCollapse.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "61875b7f7e8087e90b4b181dac911545a26de046826ba97e73e77d909cb49df9",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "61875b7f7e8087e90b4b181dac911545a26de046826ba97e73e77d909cb49df9",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/editor/MarkdownBlock.tsx",
+    "source": "wren-ui/src/components/editor/MarkdownBlock.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "24246ee56687b7a3ef2a881611bc19ce8644264e091e4b6b9e7271bfc3a8fb93",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "24246ee56687b7a3ef2a881611bc19ce8644264e091e4b6b9e7271bfc3a8fb93",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/time.ts",
+    "source": "wren-ui/src/utils/time.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "9ecb0ef62c411f4654133546f2ba1b79713f5c24b6c4e173430bc5d92d796dd2",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "9ecb0ef62c411f4654133546f2ba1b79713f5c24b6c4e173430bc5d92d796dd2",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/data/dictionary.ts",
+    "source": "wren-ui/src/utils/data/dictionary.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "c2391fbb89d52503a85c4e3fc42051caac155bf5f401407770d90ec03eb82450",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "c2391fbb89d52503a85c4e3fc42051caac155bf5f401407770d90ec03eb82450",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/enum/index.ts",
+    "source": "wren-ui/src/utils/enum/index.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "00faba5f257d8455a07c0d9c92120ca95b8bb3745a7b637e68f1086ee543ed59",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "00faba5f257d8455a07c0d9c92120ca95b8bb3745a7b637e68f1086ee543ed59",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/enum/menu.ts",
+    "source": "wren-ui/src/utils/enum/menu.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "9fd09115e74c62cc6dd81f1918d4c92edcac6d8316b7314bbc433543ea87ec93",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "9fd09115e74c62cc6dd81f1918d4c92edcac6d8316b7314bbc433543ea87ec93",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/diagram/Context.ts",
+    "source": "wren-ui/src/components/diagram/Context.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "e614a8361fe69d78bdb4789ea07a5c31f780b376746e5ce49079b1061092af9c",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "fb869ba72d37a86ccc292c2abc772d9d3f196b05ade668bf4cd3b518ca3c0a4d",
+    "modified": true,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/utils/svgs/CopilotSVG.tsx",
+    "source": "wren-ui/src/utils/svgs/CopilotSVG.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "f9bacb78827689c8ba9ebc40b63841e6b16fa661f6a4cbfebd1ff3a36792c3c3",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "f9bacb78827689c8ba9ebc40b63841e6b16fa661f6a4cbfebd1ff3a36792c3c3",
+    "modified": false
+  },
+  {
+    "path": "web/src/utils/svgs/RobotSVG.tsx",
+    "source": "wren-ui/src/utils/svgs/RobotSVG.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "af2053c938088e057d6112dd4dd4fa3c4ab0e0db44870637e4952b21ab379ce6",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "af2053c938088e057d6112dd4dd4fa3c4ab0e0db44870637e4952b21ab379ce6",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/diagram/Marker.tsx",
+    "source": "wren-ui/src/components/diagram/Marker.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "822f3bd4cd996a96cfb94e10ec057edc72bff8c496581c28130c23b7274d9276",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "792fbaea76165f6b73ab3700301e69835a1038372079869651bc9106bb98310e",
+    "modified": true,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/utils/svgs/index.ts",
+    "source": "wren-ui/src/utils/svgs/index.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "7d9aff2f4ae87f3c446f45fb8250dcf4adc09811e7ca7778b8125e213025b7f6",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "7d9aff2f4ae87f3c446f45fb8250dcf4adc09811e7ca7778b8125e213025b7f6",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/diagram/CustomPopover.tsx",
+    "source": "wren-ui/src/components/diagram/CustomPopover.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "6082376fc0824cd604acc8c7468d6458677b0b6107fa691e71ae9dd159f73adf",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "6082376fc0824cd604acc8c7468d6458677b0b6107fa691e71ae9dd159f73adf",
+    "modified": false,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/components/diagram/customNode/index.ts",
+    "source": "wren-ui/src/components/diagram/customNode/index.ts",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "100cb7ded36a7ed9168f5830bc606dc3a0156adbd393b43160a0354009ab66a4",
+    "status": "module_exercised_in_browser",
+    "current_sha256": "100cb7ded36a7ed9168f5830bc606dc3a0156adbd393b43160a0354009ab66a4",
+    "modified": false,
+    "evidence": "work/browser-result.json; not a claim that every exported function was exercised"
+  },
+  {
+    "path": "web/src/utils/svgs/BrainSVG.tsx",
+    "source": "wren-ui/src/utils/svgs/BrainSVG.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "fd391abdb8cbe5e915e5c2bcbafc33ad5fb11322f7de717c96f94e8685c757f2",
+    "status": "copied_not_individually_accepted",
+    "current_sha256": "fd391abdb8cbe5e915e5c2bcbafc33ad5fb11322f7de717c96f94e8685c757f2",
+    "modified": false
+  },
+  {
+    "path": "web/src/components/context/PostgreSQLProperties.tsx",
+    "source": "wren-ui/src/components/pages/setup/dataSources/PostgreSQLProperties.tsx",
+    "commit": "a431a7697e779544a5773b5760dbbd12dc13c9fe",
+    "original_sha256": "2b4d12ffaa3ea271ee7a8e4ead00622989501518de4cd109c94d3b49fa66992e",
+    "status": "copied_not_individually_accepted",
+    "changes": "移除旧表单校验依赖与displayName；可编辑连接；密码留空保留；中文标签；SSL映射新版kwargs",
+    "current_sha256": "551aeb7b0a5fd00d3cc80b489123f9a191a9d992e1e29b7ead08cdf0db82313f",
+    "modified": true
+  }
+]

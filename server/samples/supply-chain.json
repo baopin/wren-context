@@ -1,0 +1,23 @@
+{
+  "dataset": "supply-chain",
+  "requires": [
+    "sales",
+    "products",
+    "manufacturing",
+    "suppliers",
+    "shipping"
+  ],
+  "instructions": [
+    {
+      "slug": "exclude-failed-inspections",
+      "name": "Exclude failed inspections",
+      "body": "Exclude sales.inspection_results = 'Fail' only from revenue calculations. Keep all eligible rows for other measures such as units sold and SKU counts in the same report. Use conditional aggregation when mixing measures. For revenue averages, exclude failed observations from both numerator and denominator. Filter before aggregating revenue by SKU. If a SKU has no qualifying sales its revenue is NULL, never zero. Use SUM(CASE WHEN inspection_results <> 'Fail' THEN revenue_generated END) without ELSE 0. Keep real zero amounts."
+    },
+    {
+      "slug": "rounding",
+      "name": "Rounding",
+      "body": "Round final floating point measures in SQL to 2 decimal places by default. Honor explicitly requested precision. Do not round before computing differences, ranking or ratios."
+    }
+  ],
+  "sql_pairs": []
+}

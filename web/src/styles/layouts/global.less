@@ -1,0 +1,33 @@
+:root {
+  .make-color-variables();
+  --disabled: @disabled-color;
+  --wren-accent: @wren-accent;
+  --wren-hover: @wren-hover;
+  --wren-active: @wren-active;
+  --wren-selected: @wren-selection;
+  --wren-hover-bg: @wren-hover-bg;
+  --wren-line: @wren-line;
+  --wren-control: @wren-control;
+  --wren-focus: @wren-focus;
+  --wren-ink: @wren-ink;
+  --wren-muted: @wren-muted;
+  --wren-subtle: @wren-subtle;
+  --wren-page: @wren-page;
+  --wren-surface: @white;
+  --wren-disabled: @disabled-color;
+  --wren-disabled-bg: @disabled-bg;
+  accent-color: @wren-accent;
+}
+
+body {
+  min-width: 360px;
+}
+
+@media (prefers-color-scheme: dark) {
+  html body {
+    background: #fff;
+  }
+  h1.next-error-h1 {
+    border-right: 1px solid rgba(0, 0, 0, 0.3);
+  }
+}

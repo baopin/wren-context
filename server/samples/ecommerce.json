@@ -1,0 +1,39 @@
+{
+  "dataset": "ecommerce",
+  "instructions": [
+    {
+      "slug": "exclude-cancelled-orders",
+      "name": "Exclude cancelled orders",
+      "body": "Exclude orders with `order_status IN ('canceled', 'unavailable')` from any sales or revenue-related calculations."
+    },
+    {
+      "slug": "like-pattern",
+      "name": "Like pattern",
+      "body": "Always include a LIKE condition on product_category_name_english in the WHERE clause using the pattern LIKE '%value%', where value is based on the query context."
+    },
+    {
+      "slug": "product-categories",
+      "name": "Product categories",
+      "body": "When the question involves product categories in general (e.g., grouping by product or listing categories), always include the column product_category_name_english in the SELECT clause. Only use product_category_name if the question specifically asks for the product category in Portuguese."
+    },
+    {
+      "slug": "rounding",
+      "name": "Rounding",
+      "body": "Always round all floating point numbers (e.g., revenue, averages, percentages) to 2 decimal places using the `ROUND(..., 2)` function in SQL."
+    }
+  ],
+  "sql_pairs": [
+    {
+      "slug": "delivery-time-boxplot",
+      "name": "Delivery time boxplot",
+      "question": "Can you provide a multiple box chart of delivery time (in days) for the product categories health_beauty, watches_gifts, bed_bath_table, sports_leisure, and computers_accessories?",
+      "sql": "WITH\n  delivery_times AS (\n    SELECT\n      pct.product_category_name_english AS product_category,\n      CAST(CASE WHEN o.order_delivered_customer_date < o.order_purchase_timestamp THEN CEIL(date_diff(\n        'microsecond',\n        CAST(o.order_purchase_timestamp AS TIMESTAMP),\n        CAST(o.order_delivered_customer_date AS TIMESTAMP)\n      ) / 86400000000.0) ELSE FLOOR(date_diff(\n        'microsecond',\n        CAST(o.order_purchase_timestamp AS TIMESTAMP),\n        CAST(o.order_delivered_customer_date AS TIMESTAMP)\n      ) / 86400000000.0) END AS BIGINT) AS delivery_time_days\n    FROM\n      orders AS o\n      JOIN order_items AS oi ON o.order_id = oi.order_id\n      JOIN products AS p ON oi.product_id = p.product_id\n      JOIN product_category_name_translation AS pct ON p.product_category_name = pct.product_category_name\n    WHERE\n      (\n        lower(pct.product_category_name_english) LIKE lower('%health_beauty%')\n        OR lower(pct.product_category_name_english) LIKE lower('%watches_gifts%')\n        OR lower(pct.product_category_name_english) LIKE lower('%bed_bath_table%')\n        OR lower(pct.product_category_name_english) LIKE lower('%sports_leisure%')\n        OR lower(pct.product_category_name_english) LIKE lower('%computers_accessories%')\n      )\n      AND o.order_status NOT IN ('canceled', 'unavailable')\n      AND o.order_delivered_customer_date IS NOT NULL\n      AND o.order_purchase_timestamp IS NOT NULL\n  )\nSELECT\n  product_category,\n  delivery_time_days\nFROM\n  delivery_times"
+    }
+  ],
+  "requires": [
+    "orders",
+    "order_items",
+    "products",
+    "product_category_name_translation"
+  ]
+}

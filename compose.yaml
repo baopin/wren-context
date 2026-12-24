@@ -1,0 +1,43 @@
+services:
+  ui:
+    image: ${WREN_IMAGE:?set WREN_IMAGE in .env}
+    build:
+      context: .
+    user: "1000:1000"
+    network_mode: host
+    restart: "no"
+    init: true
+    stop_grace_period: 40s
+    environment:
+      WREN_UI_DATA: ${WREN_STATE_ROOT:?absolute path required}/data
+      WREN_UI_SAMPLE_DIRECTORY: /app/sample-data
+      WREN_WEB_PORT: "${WREN_WEB_PORT:-3018}"
+      WREN_API_PORT: "${WREN_API_PORT:-8018}"
+      WREN_LAN_HOST: "${WREN_LAN_HOST:-}"
+      WREN_LAN_PORT: "${WREN_LAN_PORT:-13018}"
+      WREN_LAN_CLIENT: "${WREN_LAN_CLIENT:-}"
+      WREN_MCP_PUBLIC_ORIGIN: "${WREN_MCP_PUBLIC_ORIGIN:-}"
+      WREN_FIRST_VALUE: "${WREN_FIRST_VALUE:-}"
+      WREN_REVIEW_LAB: "${WREN_REVIEW_LAB:-0}"
+      WREN_POSTGRES_HOSTS: "${WREN_POSTGRES_HOSTS:-}"
+      WREN_MYSQL_HOSTS: "${WREN_MYSQL_HOSTS:-}"
+      PYTHONDONTWRITEBYTECODE: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - type: bind
+        source: ${WREN_STATE_ROOT}/data
+        target: ${WREN_STATE_ROOT}/data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WREN_STATE_ROOT}/sample-data
+        target: /app/sample-data
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "./scripts/python", "scripts/health.py"]
+      interval: 10s
+      timeout: 7s
+      start_period: 35s
+      retries: 3

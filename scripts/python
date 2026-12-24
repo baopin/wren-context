@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+APP_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+export PYTHONPATH="$APP_ROOT/vendor:$APP_ROOT:$APP_ROOT/.extras${PYTHONPATH:+:$PYTHONPATH}"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=2
+exec "$APP_ROOT/.venv/bin/python" "$@"

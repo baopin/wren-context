@@ -1,0 +1,62 @@
+/* Settings and the file explorer share the same navigation and selection colours. */
+.settings-workspace, .knowledge-workspace {
+  color: var(--home-ink);
+}
+.settings-workspace, .settings-sidebar, .knowledge-tree { background: var(--wren-page); }
+.settings-sidebar, .knowledge-tree { border-right: 1px solid var(--wren-line); }
+@media (min-width: 960px) {
+  .settings-workspace:not(.settings-sidebar-collapsed), .knowledge-workspace {
+    grid-template-columns: 256px minmax(0,1fr);
+  }
+  .settings-content { width: min(100%,956px); padding: 24px 48px 48px; }
+}
+.settings-sidebar nav { padding: 0 12px 12px; }
+.settings-sidebar nav section { padding: 14px 0 16px; }
+.settings-sidebar h2 { margin: 0 8px 2px; height: 24px; font-weight: 400; color: var(--wren-subtle); }
+.settings-sidebar nav button:not(.settings-scope-info) {
+  display: flex; align-items: center; padding: 0 12px; height: 30px; font-size: 14px;
+  border-radius: 8px; color: var(--wren-ink); margin: 0 0 4px;
+}
+.settings-sidebar nav button:is(:hover,[aria-current="page"]):not(.settings-scope-info) { background: var(--wren-selected); }
+.settings-sidebar nav .settings-scope-info { color: var(--wren-subtle); width: 16px; height: 16px; }
+.settings-sidebar-bottom .ant-btn { color: var(--wren-subtle); }
+.settings-content h1 { font-size: 22px; font-weight: 500; color: var(--wren-ink); }
+.settings-content .ant-input, .settings-content .ant-input-affix-wrapper, .settings-content .ant-btn,
+.knowledge-tree .ant-input-affix-wrapper { border-radius: 8px; }
+.settings-content .ant-input:not(:focus,:hover,.ant-input-status-error), .knowledge-tree .ant-input-affix-wrapper:not(:hover,:focus-within) { border-color: var(--wren-control); }
+.settings-project-general .project-general-row { border: none; padding: 0 0 24px; }
+.settings-project-general .project-general-row :is(.ant-select,.ant-form-item) { width: min(100%,420px); }
+.settings-project-general .project-general-row input.ant-input { height: 36px; }
+.settings-project-general .ant-select-single:not(.ant-select-customize-input) .ant-select-selector {
+  height: 36px; align-items: center; border-radius: 8px; border-color: var(--wren-line);
+}
+.settings-project-general .project-general-identity .ant-input { background: var(--wren-selected); }
+.settings-project-general .project-general-description { margin-top: 8px; }
+.settings-project-general .project-general-description h2 { font-size: 18px; }
+.settings-project-general .project-general-row p, .settings-project-general .project-general-description p {
+  color: var(--wren-muted); margin: 4px 0 12px;
+}
+.viewer-grant + .viewer-grant { margin-top: 20px; }
+.viewer-grant h3 { margin-bottom: 4px; }
+.viewer-grant .ant-radio-wrapper { display: flex; align-items: baseline; margin: 8px 0; }
+.viewer-grant p, .viewer-grant small { display: block; color: var(--wren-subtle); font-size: 13px; }
+.knowledge-tree .ant-tree { background: transparent; color: var(--wren-ink); }
+.knowledge-tree .ant-tree .ant-tree-node-content-wrapper { border-radius: 6px; line-height: 30px; }
+.knowledge-tree .ant-tree .ant-tree-node-content-wrapper.ant-tree-node-selected { background: var(--wren-selected); }
+.knowledge-tree .ant-tree-switcher, .knowledge-tree .ant-tree .ant-tree-iconEle { line-height: 30px; color: var(--wren-subtle); }
+.knowledge-bar { border-color: var(--wren-line); }
+.knowledge-preview { background: var(--wren-surface); }
+
+.knowledge-bar { background: var(--wren-page); border-bottom: 0; }
+.knowledge-filebar .ant-btn { height: 32px; border-radius: 8px; border-color: var(--wren-line); font-size: 13px; padding: 0 12px; }
+.knowledge-tree-body { padding-top: 8px; }
+.knowledge-tree-body .ant-tree { margin-top: 7px; }
+.knowledge-tree-body .ant-tree-treenode { padding: 0; border-radius: 6px; }
+.knowledge-tree-body .ant-tree-treenode-selected { background: var(--wren-selected); }
+.knowledge-tree-body .ant-tree-switcher, .knowledge-tree-body .ant-tree-indent-unit { width: 20px; flex-basis: 20px; }
+.knowledge-tree-body .ant-tree-switcher .ant-tree-switcher-icon { transform: scale(.72); }
+.knowledge-tree-body .ant-tree-title { padding-left: 4px; }
+.knowledge-tree-body .ant-tree-title small { color: var(--wren-subtle); }
+@media (min-width: 960px) {
+  .knowledge-document { padding: 27px 36px; max-width: 960px; }
+}

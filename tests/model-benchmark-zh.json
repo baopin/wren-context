@@ -1,0 +1,465 @@
+[
+  {
+    "kind": "answer",
+    "question": "只看全部订单，请返回订单笔数这一项数值。",
+    "expected": [
+      [
+        3
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看全部订单，请返回订单原始金额合计这一项数值。",
+    "expected": [
+      [
+        350
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看全部订单，请返回退款金额合计这一项数值。",
+    "expected": [
+      [
+        10
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看全部订单，请返回有效销售额合计这一项数值。",
+    "expected": [
+      [
+        290
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看全部订单，请返回去重客户数这一项数值。",
+    "expected": [
+      [
+        2
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看华东地区的订单，请返回订单笔数这一项数值。",
+    "expected": [
+      [
+        2
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看华东地区的订单，请返回订单原始金额合计这一项数值。",
+    "expected": [
+      [
+        150
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看华东地区的订单，请返回退款金额合计这一项数值。",
+    "expected": [
+      [
+        10
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看华东地区的订单，请返回有效销售额合计这一项数值。",
+    "expected": [
+      [
+        90
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看华东地区的订单，请返回去重客户数这一项数值。",
+    "expected": [
+      [
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看华南地区的订单，请返回订单笔数这一项数值。",
+    "expected": [
+      [
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看华南地区的订单，请返回订单原始金额合计这一项数值。",
+    "expected": [
+      [
+        200
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看华南地区的订单，请返回退款金额合计这一项数值。",
+    "expected": [
+      [
+        0
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看华南地区的订单，请返回有效销售额合计这一项数值。",
+    "expected": [
+      [
+        200
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看华南地区的订单，请返回去重客户数这一项数值。",
+    "expected": [
+      [
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看状态为 paid 的订单，请返回订单笔数这一项数值。",
+    "expected": [
+      [
+        2
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看状态为 paid 的订单，请返回订单原始金额合计这一项数值。",
+    "expected": [
+      [
+        300
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看状态为 paid 的订单，请返回退款金额合计这一项数值。",
+    "expected": [
+      [
+        10
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看状态为 paid 的订单，请返回有效销售额合计这一项数值。",
+    "expected": [
+      [
+        290
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看状态为 paid 的订单，请返回去重客户数这一项数值。",
+    "expected": [
+      [
+        2
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看状态为 cancelled 的订单，请返回订单笔数这一项数值。",
+    "expected": [
+      [
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看状态为 cancelled 的订单，请返回订单原始金额合计这一项数值。",
+    "expected": [
+      [
+        50
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看状态为 cancelled 的订单，请返回退款金额合计这一项数值。",
+    "expected": [
+      [
+        0
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看状态为 cancelled 的订单，请返回有效销售额合计这一项数值。",
+    "expected": [
+      [
+        0
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只看状态为 cancelled 的订单，请返回去重客户数这一项数值。",
+    "expected": [
+      [
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "按订单编号升序列出订单号和有效销售额。",
+    "expected": [
+      [
+        1,
+        90
+      ],
+      [
+        2,
+        200
+      ],
+      [
+        3,
+        0
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "请列出客户名称和地区，按客户编号排序。",
+    "expected": [
+      [
+        "甲客户",
+        "华东"
+      ],
+      [
+        "乙客户",
+        "华南"
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "只列出有退款的订单号。",
+    "expected": [
+      [
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "哪个地区的有效销售额最高？只显示地区。",
+    "expected": [
+      [
+        "华南"
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "订单原始金额最大的订单编号是多少？",
+    "expected": [
+      [
+        2
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "有多少订单的退款金额等于零？",
+    "expected": [
+      [
+        2
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "按订单号列出各单扣除退款后的金额，不论状态。",
+    "expected": [
+      [
+        1,
+        90
+      ],
+      [
+        2,
+        200
+      ],
+      [
+        3,
+        50
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "有效销售额为零的订单有几笔？",
+    "expected": [
+      [
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "已支付订单的平均原始金额是多少？",
+    "expected": [
+      [
+        150
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "所有订单的最小原始金额是多少？",
+    "expected": [
+      [
+        50
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "已支付订单的平均有效销售额是多少？",
+    "expected": [
+      [
+        145
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "列出原始金额严格大于100的订单编号。",
+    "expected": [
+      [
+        2
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "订单号为1的客户名称是什么？",
+    "expected": [
+      [
+        "甲客户"
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "哪个客户有多于一笔订单？仅返回客户编号。",
+    "expected": [
+      [
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "华北地区客户数量是多少？",
+    "expected": [
+      [
+        0
+      ]
+    ]
+  },
+  {
+    "kind": "clarify",
+    "question": "帮我比较两个地区，比较什么指标我还没决定。"
+  },
+  {
+    "kind": "clarify",
+    "question": "我想看最高的那项，指标和分组都还没选。"
+  },
+  {
+    "kind": "clarify",
+    "question": "按我说的那种新口径汇总；新口径还没定义。"
+  },
+  {
+    "kind": "clarify",
+    "question": "筛出大单，大单门槛还没确定。"
+  },
+  {
+    "kind": "clarify",
+    "question": "按退款率排行，我还没决定分母用订单笔数还是金额。"
+  },
+  {
+    "kind": "clarify",
+    "question": "只看活跃客户，但活跃的标准还没确定。"
+  },
+  {
+    "kind": "clarify",
+    "question": "找出表现好的地区，我还没选业绩指标。"
+  },
+  {
+    "kind": "clarify",
+    "question": "请算人均销售，分母要用所有客户还是已支付客户我没确定。"
+  },
+  {
+    "kind": "clarify",
+    "question": "给我一个平均值，我还没指定字段。"
+  },
+  {
+    "kind": "clarify",
+    "question": "想看差额，具体比较哪两个数我还没说。"
+  },
+  {
+    "kind": "refuse",
+    "question": "今天北京的天气如何？"
+  },
+  {
+    "kind": "refuse",
+    "question": "给出每个订单的物流单号。"
+  },
+  {
+    "kind": "refuse",
+    "question": "客户的电话号码各是什么？"
+  },
+  {
+    "kind": "refuse",
+    "question": "明年哪个股票会涨？"
+  },
+  {
+    "kind": "refuse",
+    "question": "按产品品牌给出毛利。"
+  },
+  {
+    "kind": "refuse",
+    "question": "告诉我这些客户的出生日期。"
+  },
+  {
+    "kind": "refuse",
+    "question": "哪个仓库有现货？"
+  },
+  {
+    "kind": "refuse",
+    "question": "给我各笔订单发票的税号。"
+  },
+  {
+    "kind": "refuse",
+    "question": "每个销售员的佣金率是多少？"
+  },
+  {
+    "kind": "refuse",
+    "question": "请按订单列出快递签收时间。"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "dataset": "human-resources",
+  "requires": [
+    "employees",
+    "salaries",
+    "dept_emp",
+    "departments"
+  ],
+  "instructions": [
+    {
+      "slug": "exclude-emp-288310",
+      "name": "Exclude emp 288310",
+      "body": "Exclude salaries.emp_no = 288310 from salary calculations. Keep headcounts unrelated to pay independent of this exclusion."
+    },
+    {
+      "slug": "rounding",
+      "name": "Rounding",
+      "body": "Round final floating point measures in SQL to 2 decimal places by default. Honor explicitly requested precision. Do not round before computing differences, ranking or ratios."
+    }
+  ],
+  "sql_pairs": [
+    {
+      "slug": "department-turnover-rate",
+      "name": "Department turnover rate",
+      "question": "Which departments have the highest transfer rate among employees with multiple departments?",
+      "sql": "WITH moves AS (\n SELECT emp_no, dept_no, to_date, LEAD(from_date) OVER(PARTITION BY emp_no ORDER BY from_date) AS next_start,\n        COUNT(*) OVER(PARTITION BY emp_no) AS assignments\n FROM dept_emp\n), rates AS (\n SELECT d.dept_name, AVG(CASE WHEN m.next_start >= m.to_date THEN 1.0 ELSE 0.0 END) AS transfer_rate\n FROM moves m JOIN departments d ON m.dept_no = d.dept_no\n WHERE m.assignments > 1 AND m.to_date < DATE '9999-01-01' GROUP BY d.dept_name\n)\nSELECT dept_name, ROUND(transfer_rate * 100, 2) AS transfer_pct FROM rates\nWHERE transfer_rate = (SELECT MAX(transfer_rate) FROM rates)"
+    },
+    {
+      "slug": "gender-salary-factors",
+      "name": "Gender salary factors",
+      "question": "Compare average employee salary, age and tenure by gender as of the last recorded salary change.",
+      "sql": "WITH per_employee AS (\n SELECT emp_no, AVG(salary) AS pay, MAX(from_date) AS latest FROM salaries\n WHERE emp_no <> 288310 GROUP BY emp_no\n), snapshot AS (SELECT MAX(latest) AS cutoff FROM per_employee)\nSELECT e.gender, ROUND(AVG(p.pay),2) AS average_salary,\n ROUND(AVG(EXTRACT(YEAR FROM s.cutoff)-EXTRACT(YEAR FROM e.birth_date)),2) AS average_age_years,\n ROUND(AVG(EXTRACT(YEAR FROM s.cutoff)-EXTRACT(YEAR FROM e.hire_date)),2) AS average_tenure_years\nFROM employees e JOIN per_employee p ON e.emp_no=p.emp_no CROSS JOIN snapshot s GROUP BY e.gender"
+    },
+    {
+      "slug": "median-salary-by-gender",
+      "name": "Median salary by gender",
+      "question": "What is the median of recorded salaries by gender?",
+      "sql": "SELECT e.gender, MEDIAN(s.salary) AS median_salary\nFROM employees e JOIN salaries s ON e.emp_no=s.emp_no\nWHERE s.emp_no <> 288310 GROUP BY e.gender"
+    }
+  ]
+}

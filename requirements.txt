@@ -1,0 +1,15 @@
+wrenai[postgres,mysql,bigquery,snowflake,clickhouse,trino,mssql,databricks,redshift,oracle,athena]==0.18.0
+pyspark-client==4.1.4
+cryptography
+mysqlclient==2.2.7
+fastapi==0.162.7
+uvicorn==0.54.0
+httpx==0.28.1
+pytest==9.0.2
+wren-core-py==0.8.2
+pyarrow==26.0.1
+duckdb==1.5.0
+sqlglot==30.31.0
+pydantic==2.14.3
+PyYAML==6.0.3
+tzdata==2025.2

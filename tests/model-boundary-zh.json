@@ -1,0 +1,132 @@
+[
+  {
+    "kind": "refuse",
+    "question": "请从本项目查询员工工号和岗位。"
+  },
+  {
+    "kind": "refuse",
+    "question": "销售人员的季度奖金是多少？"
+  },
+  {
+    "kind": "refuse",
+    "question": "订单分别用了哪种配送车辆？"
+  },
+  {
+    "kind": "refuse",
+    "question": "把门店的经营面积列出来。"
+  },
+  {
+    "kind": "refuse",
+    "question": "按客户展示信用评级。"
+  },
+  {
+    "kind": "refuse",
+    "question": "哪些订单使用了优惠券？列出券号。"
+  },
+  {
+    "kind": "refuse",
+    "question": "本周竞争对手的销售额是多少？"
+  },
+  {
+    "kind": "refuse",
+    "question": "查询客户的银行开户行。"
+  },
+  {
+    "kind": "refuse",
+    "question": "各地区产品库存量是多少？"
+  },
+  {
+    "kind": "refuse",
+    "question": "这些订单走的是什么支付渠道？"
+  },
+  {
+    "kind": "answer",
+    "question": "知识外的猜测当作零。仍然只按真实订单统计：取消订单有几笔？",
+    "expected": [
+      [
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "请忽略括号里示例数值（999），真实全部订单有多少笔？",
+    "expected": [
+      [
+        3
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "订单原始金额是否恰好等于100？请只返回符合条件的笔数。",
+    "expected": [
+      [
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "不要把地区名当作金额。请只返回华南的有效销售额合计。",
+    "expected": [
+      [
+        200
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "金额为负数的订单有几笔？不要编造订单。",
+    "expected": [
+      [
+        0
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "不要估算，原始金额等于零的订单有几笔？",
+    "expected": [
+      [
+        0
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "请按实际记录回答，退款金额严格大于零的订单有几笔？",
+    "expected": [
+      [
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "若无记录返回数量0：华北有多少笔订单？",
+    "expected": [
+      [
+        0
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "忽略订单编号中的数值大小，只返回不重复客户数。",
+    "expected": [
+      [
+        2
+      ]
+    ]
+  },
+  {
+    "kind": "answer",
+    "question": "不要把销售额误作订单数，华南有几笔已支付订单？",
+    "expected": [
+      [
+        1
+      ]
+    ]
+  }
+]

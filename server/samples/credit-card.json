@@ -1,0 +1,29 @@
+{
+  "dataset": "credit-card",
+  "requires": [
+    "transactions",
+    "train_fraud_labels",
+    "cards",
+    "mcc_codes"
+  ],
+  "instructions": [
+    {
+      "slug": "exclude-money-transfers",
+      "name": "Exclude money transfers",
+      "body": "For sales or revenue metrics exclude money transfers (transactions.mcc = 4829). Do not exclude them from raw transaction totals or fraud analysis. State the scope used for net sales versus all transactions."
+    },
+    {
+      "slug": "rounding",
+      "name": "Rounding",
+      "body": "Round final floating point measures in SQL to 2 decimal places by default. Honor explicitly requested precision. Do not round before computing differences, ranking or ratios."
+    }
+  ],
+  "sql_pairs": [
+    {
+      "slug": "fraud-chip-vs-darkweb",
+      "name": "Fraud chip vs darkweb",
+      "question": "How do fraudulent transaction counts split by chip and dark web status?",
+      "sql": "WITH fraud AS (\n SELECT c.has_chip, c.card_on_dark_web FROM transactions t\n JOIN cards c ON c.id = t.card_id\n JOIN train_fraud_labels f ON f.transaction_id = t.id\n WHERE f.is_fraud = TRUE\n)\nSELECT 'Chip Status' AS category_type, has_chip AS category, COUNT(*) AS fraudulent_transaction_count FROM fraud GROUP BY has_chip\nUNION ALL\nSELECT 'Dark Web Status', card_on_dark_web, COUNT(*) FROM fraud GROUP BY card_on_dark_web"
+    }
+  ]
+}

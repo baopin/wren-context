@@ -1,0 +1,20 @@
+# Knowledge base
+
+This folder teaches Wren AI about your data, business rules, and conventions.
+Everything here is plain markdown — edit in the browser or in your editor of choice.
+
+<!-- begin: agent-managed (regenerated on publish) -->
+{folders}
+<!-- end: agent-managed -->
+
+## How it syncs with Classic chat modes
+
+When you publish, SQL pairs and instructions are automatically extracted so users on
+**Ad-hoc** and **Interactive** chat modes still get the right context. No duplicate maintenance.
+
+## How to add content
+
+Click **+ New file** and type a path like `rules/my-rule.md`. Or pick a
+**template** to start from an opinionated shape.
+
+> You can edit or delete this README any time.

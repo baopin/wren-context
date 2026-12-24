@@ -1,0 +1,48 @@
+// Browser acceptance uses synthetic data and reads credentials only from the local protected file.
+const {chromium}=require('../web/node_modules/playwright');const fs=require('fs');
+(async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});const page=await browser.newPage({viewport:{width:1440,height:1000}});page.setDefaultTimeout(60000);const errors=[];page.on('pageerror',e=>errors.push(e.message));const cred=JSON.parse(fs.readFileSync('data/bootstrap-admin.json'));
+try{
+ await page.goto('http://127.0.0.1:3018',{waitUntil:'domcontentloaded',timeout:120000});await page.getByLabel('用户名',{exact:true}).fill(cred.username);await page.getByLabel('密码',{exact:true}).fill(cred.password);await page.getByRole('button',{name:'登录',exact:true}).click();
+ await page.getByRole('button',{name:'新建项目',exact:true}).click();const dialog=page.getByRole('dialog');await dialog.getByLabel('项目名称').fill('浏览器验收 '+Date.now());await dialog.locator('.ant-select-selector').click();await page.getByText('DuckDB',{exact:true}).last().click();await dialog.getByRole('button',{name:'创建',exact:true}).click();
+ await page.getByText('项目首次使用',{exact:true}).waitFor();
+ await page.locator('button').filter({hasText:'上传 DuckDB 文件（最大 10 MiB）'}).waitFor();const projectId=await page.evaluate(async()=>{const ps=await (await fetch('/api/projects')).json();return ps.find(p=>p.name.startsWith('浏览器验收 '))?.id});
+ const demoId=await page.evaluate(async()=>{const projects=await (await fetch('/api/projects')).json();return projects.find(p=>p.name==='销售演示（合成数据）')?.id});
+ const source='data/projects/'+demoId+'/database/fixture.duckdb';
+ if(!demoId||!fs.existsSync(source))throw Error('Sales demo fixture absent');await page.locator('input[type=file]').setInputFiles(source);await page.getByText('数据文件已导入',{exact:true}).waitFor();await page.getByRole('button',{name:'读取表结构',exact:true}).click();await page.getByText('raw_orders',{exact:true}).waitFor();await page.locator('thead input[type=checkbox]').check();await page.getByRole('button',{name:'将所选表导入为模型',exact:true}).click();await page.getByText('已导入模型草稿',{exact:true}).waitFor();
+ await page.getByRole('menuitem',{name:'语义建模'}).click();const node=page.locator('[data-testid="diagram__model-node__raw_orders"]');await node.waitFor();await node.locator('button').nth(1).click();await page.getByRole('dialog').waitFor();await page.getByLabel('对象名称').evaluate(el=>{if(el.value!=='raw_orders')throw Error('Add field opened wrong model')});await page.getByRole('tab',{name:'完整 YAML',exact:true}).click();const yaml=page.getByLabel('语义 YAML');const current=await yaml.inputValue();if(!current.includes('calculated_field'))throw Error('Calculated field missing');await yaml.fill(current.replace("expression: ''",'expression: amount - refund_amount'));await page.getByRole('button',{name:'保存草稿',exact:true}).click();await page.getByText('已保存草稿；发布后查询使用新版本',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'构建并发布',exact:true}).click();await page.getByText('发布成功',{exact:true}).waitFor();
+ await page.getByRole('menuitem',{name:'业务知识'}).click();await page.getByRole('button',{name:'新增知识',exact:true}).click();await page.getByRole('dialog').locator('textarea').fill('# 浏览器规则\n统计所有订单，包括未支付订单。');await page.getByRole('dialog').getByRole('button',{name:'确定',exact:true}).click();await page.getByText('rules/new_rule.md',{exact:true}).waitFor();
+ const search=page.getByPlaceholder('搜索分类、名称或知识内容');
+ await search.fill('没有这个分类_验收');await page.getByText('rules/new_rule.md',{exact:true}).waitFor({state:'hidden'});
+ await search.fill('rules');const row=page.getByRole('row').filter({hasText:'rules/new_rule.md'});
+ await row.getByRole('button',{name:'编辑'}).click();
+ await dialog.locator('textarea').fill('验收检索字串');await dialog.getByRole('button',{name:'确定'}).click();
+ await search.fill('验收检索字串');await row.getByRole('button',{name:'编辑'}).click();
+ await dialog.getByRole('checkbox').check();await dialog.getByRole('button',{name:'确定'}).click();
+ await row.getByText('已停用',{exact:true}).waitFor();
+ await row.getByRole('button',{name:'编辑'}).click();await dialog.getByRole('checkbox').uncheck();await dialog.getByRole('button',{name:'确定'}).click();
+ await row.getByText('已启用',{exact:true}).waitFor();await row.getByRole('button',{name:'编辑'}).click();
+ await dialog.getByRole('button',{name:'删除条目'}).click();await page.locator('.ant-modal-confirm .ant-btn-primary').click();
+ await row.waitFor({state:'hidden'});await search.fill('');await row.waitFor({state:'hidden'});
+
+ await page.getByRole('menuitem',{name:'提问与 SQL'}).click();await page.locator('.ant-select[aria-label="查询模式"] .ant-select-selector').click();await page.locator('.ant-select-dropdown:visible .ant-select-item-option-content').getByText('SQL 查询',{exact:true}).click();await page.locator('.ace_content').click();await page.keyboard.press('Control+A');await page.keyboard.insertText('SELECT SUM(calculated_field) AS net_amount FROM raw_orders');await page.getByRole('button',{name:'运行',exact:true}).click();await page.getByText('已完成',{exact:true}).first().waitFor();await page.getByRole('cell',{name:'340',exact:true}).waitFor();
+ await page.screenshot({path:'work/browser-lifecycle.png',fullPage:true});
+ const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'导出 CSV',exact:true}).click()]);await download.saveAs('work/browser-export.csv');if(!fs.readFileSync('work/browser-export.csv','utf8').includes('340'))throw Error('CSV value mismatch');
+ await page.getByRole('button',{name:'加入看板',exact:true}).click();
+ await page.getByText('已加入 我的分析看板').waitFor();
+ const go=name=>page.getByRole('menuitem',{name}).click();
+ await go('分析看板');const handle=page.locator('.card-handle').first();await handle.waitFor();
+ const box=await handle.boundingBox();await page.mouse.move(box.x+25,box.y+10);await page.mouse.down();
+ const moved=page.waitForResponse(r=>r.request().method()==='PUT' && r.url().includes('/api/dashboards/'));
+ await page.mouse.move(box.x+290,box.y+10,{steps:16});await page.mouse.up();
+ const saved=await (await moved).json();if(!saved.layout.some(item=>item.x>0))throw Error('Dragged position not saved');
+ await go('业务知识');await page.getByRole('button',{name:'新增知识'}).click();
+ await dialog.locator('textarea').fill('看板版本切换验收');await dialog.getByRole('button',{name:'确定'}).click();
+ await page.getByText('rules/new_rule.md',{exact:true}).waitFor();
+ await go('语义建模');await page.getByRole('button',{name:'构建并发布',exact:true}).click();await page.getByText('发布成功',{exact:true}).waitFor();
+ await go('分析看板');await page.getByRole('button',{name:'切换到当前版本'}).click();
+ await page.getByRole('button',{name:'切换到当前版本'}).waitFor({state:'hidden'});
+ await page.getByRole('button',{name:'刷新结果'}).click();await page.getByRole('cell',{name:'340',exact:true}).first().waitFor();
+ await page.getByRole('button',{name:'移除',exact:true}).click();await handle.waitFor({state:'hidden'});
+ fs.writeFileSync('work/browser-lifecycle.json',JSON.stringify({status:errors.length?'failed':'passed',checks:['create project','upload DuckDB','discover and select tables','import native models','Classic graph add calculated field','save native YAML','publish','knowledge create, category search, edit, content search and delete','execute calculated field SQL','CSV export','dashboard drag, explicit release switch, refresh and remove'],errors},null,2));
+}catch(e){await page.screenshot({path:'work/browser-lifecycle-failure.png',fullPage:true,timeout:3000}).catch(()=>{});throw e}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

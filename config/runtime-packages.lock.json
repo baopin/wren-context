@@ -1,0 +1,315 @@
+{
+  "compatibility": "Debian bullseye glibc 2.31 on host Linux 3.10; modern clone3 unavailable",
+  "debian": {
+    "libc6": {
+      "version": "2.31-13+deb11u11",
+      "filename": "pool/main/g/glibc/libc6_2.31-13+deb11u11_amd64.deb",
+      "sha256": "05f7264da867b37f4c5ce49266b558ea1e81e05a9464f623152fca70f3550282"
+    },
+    "libgcc-s1": {
+      "version": "10.2.1-6",
+      "filename": "pool/main/g/gcc-10/libgcc-s1_10.2.1-6_amd64.deb",
+      "sha256": "e478f2709d8474165bb664de42e16950c391f30eaa55bc9b3573281d83a29daf"
+    },
+    "libstdc++6": {
+      "version": "10.2.1-6",
+      "filename": "pool/main/g/gcc-10/libstdc++6_10.2.1-6_amd64.deb",
+      "sha256": "5c155c58935870bf3b4bfe769116841c0d286a74f59eccfd5645693ac23f06b1"
+    },
+    "patchelf": {
+      "version": "0.12-1",
+      "filename": "pool/main/p/patchelf/patchelf_0.12-1_amd64.deb",
+      "sha256": "a68fd2237eea05ac3bfaa829e2281752c724b13bca54e8632f5a12ce22240783"
+    },
+    "libzstd1": {
+      "version": "1.4.8+dfsg-2.1",
+      "filename": "pool/main/libz/libzstd/libzstd1_1.4.8+dfsg-2.1_amd64.deb",
+      "sha256": "5dcadfbb743bfa1c1c773bff91c018f835e8e8c821d423d3836f3ab84773507b"
+    },
+    "liblz4-1": {
+      "version": "1.9.3-2",
+      "filename": "pool/main/l/lz4/liblz4-1_1.9.3-2_amd64.deb",
+      "sha256": "79ac6e9ca19c483f2e8effcc3401d723dd9dbb3a4ae324714de802adb21a8117"
+    },
+    "libxml2": {
+      "version": "2.9.10+dfsg-6.7+deb11u4",
+      "filename": "pool/main/libx/libxml2/libxml2_2.9.10+dfsg-6.7+deb11u4_amd64.deb",
+      "sha256": "b29ea9026561ef0019a57b8b192bf08f725976cd1dddd3fc6bcf876840350989"
+    },
+    "libicu67": {
+      "version": "67.1-7",
+      "filename": "pool/main/i/icu/libicu67_67.1-7_amd64.deb",
+      "sha256": "2bf5c46254f527865bfd6368e1120908755fa57d83634bd7d316c9b3cfd57303"
+    },
+    "libssl1.1": {
+      "version": "1.1.1w-0+deb11u1",
+      "filename": "pool/main/o/openssl/libssl1.1_1.1.1w-0+deb11u1_amd64.deb",
+      "sha256": "aadf8b4b197335645b230c2839b4517aa444fd2e8f434e5438c48a18857988f7"
+    },
+    "zlib1g": {
+      "version": "1:1.2.11.dfsg-2+deb11u2",
+      "filename": "pool/main/z/zlib/zlib1g_1.2.11.dfsg-2+deb11u2_amd64.deb",
+      "sha256": "03d2ab2174af76df6f517b854b77460fbdafc3dac0dca979317da67538159a3e"
+    },
+    "libreadline8": {
+      "version": "8.1-1",
+      "filename": "pool/main/r/readline/libreadline8_8.1-1_amd64.deb",
+      "sha256": "162ba9fdcde81b5502953ed4d84b24e8ad4e380bbd02990ab1a0e3edffca3c22"
+    },
+    "libtinfo6": {
+      "version": "6.2+20201114-2+deb11u2",
+      "filename": "pool/main/n/ncurses/libtinfo6_6.2+20201114-2+deb11u2_amd64.deb",
+      "sha256": "96ed58b8fd656521e08549c763cd18da6cff1b7801a3a22f29678701a95d7e7b"
+    },
+    "libpam0g": {
+      "version": "1.4.0-9+deb11u1",
+      "filename": "pool/main/p/pam/libpam0g_1.4.0-9+deb11u1_amd64.deb",
+      "sha256": "496771218fb585bb716fdae6ef8824dbfb5d544b4fa2f3cd4d0e4d7158ae2220"
+    },
+    "libldap-2.4-2": {
+      "version": "2.4.57+dfsg-3+deb11u1",
+      "filename": "pool/main/o/openldap/libldap-2.4-2_2.4.57+dfsg-3+deb11u1_amd64.deb",
+      "sha256": "3d79ee84c42c1d1b58a6e0d7debc7e3c8444147b84412b8248a7789809bc3163"
+    },
+    "libsasl2-2": {
+      "version": "2.1.27+dfsg-2.1+deb11u1",
+      "filename": "pool/main/c/cyrus-sasl2/libsasl2-2_2.1.27+dfsg-2.1+deb11u1_amd64.deb",
+      "sha256": "2e86ab7a3329aad4b7350a9b067fe8f80b680302f2f82d94f73f9bf075404460"
+    },
+    "libpcre2-8-0": {
+      "version": "10.36-2+deb11u1",
+      "filename": "pool/main/p/pcre2/libpcre2-8-0_10.36-2+deb11u1_amd64.deb",
+      "sha256": "ee192c8d22624eb9d0a2ae95056bad7fb371e5abc17e23e16b1de3ddb17a1064"
+    },
+    "libedit2": {
+      "version": "3.1-20191231-2+b1",
+      "filename": "pool/main/libe/libedit/libedit2_3.1-20191231-2+b1_amd64.deb",
+      "sha256": "ac545f6ad10ba791aca24b09255ad1d6d943e6bc7c5511d5998e104aee51c943"
+    },
+    "libuuid1": {
+      "version": "2.36.1-8+deb11u2",
+      "filename": "pool/main/u/util-linux/libuuid1_2.36.1-8+deb11u2_amd64.deb",
+      "sha256": "60d982ddfbc6f3cba122b26a887bec00722247e6c657968704daf93d93f5afe3"
+    },
+    "libpq5": {
+      "version": "13.16-0+deb11u1",
+      "filename": "pool/main/p/postgresql-13/libpq5_13.16-0+deb11u1_amd64.deb",
+      "sha256": "d8e93538920971ed3fde36f1757d32676460419dd12619b037a0602fd3dade15"
+    },
+    "postgresql-13": {
+      "version": "13.16-0+deb11u1",
+      "filename": "pool/main/p/postgresql-13/postgresql-13_13.16-0+deb11u1_amd64.deb",
+      "sha256": "bc484764707e67d5a40b51f24e45b666f5c1c2d782ae4b48127756cb36d5c6c7"
+    },
+    "postgresql-client-13": {
+      "version": "13.16-0+deb11u1",
+      "filename": "pool/main/p/postgresql-13/postgresql-client-13_13.16-0+deb11u1_amd64.deb",
+      "sha256": "32a6cf969a653c6925ec396dd3e75f482a3e29e91f05b7274cadfae4d19fe169"
+    },
+    "libgssapi-krb5-2": {
+      "version": "1.18.3-6+deb11u5",
+      "filename": "pool/main/k/krb5/libgssapi-krb5-2_1.18.3-6+deb11u5_amd64.deb",
+      "sha256": "f7edf1381e11c3ff63f2a6669101c09b2d0b0c56c782bd3b3b60bd02cacb0066"
+    },
+    "libkrb5-3": {
+      "version": "1.18.3-6+deb11u5",
+      "filename": "pool/main/k/krb5/libkrb5-3_1.18.3-6+deb11u5_amd64.deb",
+      "sha256": "198cd5a8616a98464283ab46fce7f86c5bb807a51257881cce81b05cc1f6d5fe"
+    },
+    "libk5crypto3": {
+      "version": "1.18.3-6+deb11u5",
+      "filename": "pool/main/k/krb5/libk5crypto3_1.18.3-6+deb11u5_amd64.deb",
+      "sha256": "51b242c8423244fd661cdc91213aa870998e29d078930f303d5881537ae4f15e"
+    },
+    "libcom-err2": {
+      "version": "1.46.2-2",
+      "filename": "pool/main/e/e2fsprogs/libcom-err2_1.46.2-2_amd64.deb",
+      "sha256": "d478f132871f4ab8352d39becf936d0ad74db905398bf98465d8fe3da6fb1126"
+    },
+    "libkrb5support0": {
+      "version": "1.18.3-6+deb11u5",
+      "filename": "pool/main/k/krb5/libkrb5support0_1.18.3-6+deb11u5_amd64.deb",
+      "sha256": "5ef1bac55f8e8f0736ee554429c77c2cb7c0d03773d6b60a16b552c185aa490f"
+    },
+    "libkeyutils1": {
+      "version": "1.6.1-2",
+      "filename": "pool/main/k/keyutils/libkeyutils1_1.6.1-2_amd64.deb",
+      "sha256": "f01060b434d8cad3c58d5811d2082389f11b3db8152657d6c22c1d298953f2a5"
+    },
+    "libffi7": {
+      "version": "3.3-6",
+      "filename": "pool/main/libf/libffi/libffi7_3.3-6_amd64.deb",
+      "sha256": "30ca89bfddae5fa6e0a2a044f22b6e50cd17c4bc6bc850c579819aeab7101f0f"
+    },
+    "libcrypt1": {
+      "version": "1:4.4.18-4",
+      "filename": "pool/main/libx/libxcrypt/libcrypt1_4.4.18-4_amd64.deb",
+      "sha256": "f617952df0c57b4ee039448e3941bccd3f97bfff71e9b0f87ca6dae15cb3f5ef"
+    },
+    "libselinux1": {
+      "version": "3.1-3",
+      "filename": "pool/main/libs/libselinux/libselinux1_3.1-3_amd64.deb",
+      "sha256": "339f5ede10500c16dd7192d73169c31c4b27ab12130347275f23044ec8c7d897"
+    },
+    "libbsd0": {
+      "version": "0.11.3-1+deb11u1",
+      "filename": "pool/main/libb/libbsd/libbsd0_0.11.3-1+deb11u1_amd64.deb",
+      "sha256": "6ec5a08a4bb32c0dc316617f4bbefa8654c472d1cd4412ab8995f3955491f4a8"
+    },
+    "libmd0": {
+      "version": "1.0.3-3",
+      "filename": "pool/main/libm/libmd/libmd0_1.0.3-3_amd64.deb",
+      "sha256": "9e425b3c128b69126d95e61998e1b5ef74e862dd1fc953d91eebcc315aea62ea"
+    },
+    "redis-server": {
+      "version": "5:6.0.16-1+deb11u2",
+      "filename": "pool/main/r/redis/redis-server_6.0.16-1+deb11u2_amd64.deb",
+      "sha256": "d7d3d93e00d414982eef09b57de3ad39db5ab61c16aef58241dedb75db0105fc"
+    },
+    "redis-tools": {
+      "version": "5:6.0.16-1+deb11u2",
+      "filename": "pool/main/r/redis/redis-tools_6.0.16-1+deb11u2_amd64.deb",
+      "sha256": "0329056b6cf1cc65ec1069a66bb0825ddb8307d1c6c5c93ab022fb19187138fd"
+    },
+    "liblzf1": {
+      "version": "3.6-3",
+      "filename": "pool/main/libl/liblzf/liblzf1_3.6-3_amd64.deb",
+      "sha256": "9854b0866201b63e04f1e446f45f01ef4a6f72c61f2250b75f944f6046cc7e8c"
+    },
+    "libjemalloc2": {
+      "version": "5.2.1-3",
+      "filename": "pool/main/j/jemalloc/libjemalloc2_5.2.1-3_amd64.deb",
+      "sha256": "dcb79555b137ad70c9d392ca31e04533e3a10b63aa0db02d5a26f464060cc0f5"
+    },
+    "liblua5.1-0": {
+      "version": "5.1.5-8.1+b3",
+      "filename": "pool/main/l/lua5.1/liblua5.1-0_5.1.5-8.1+b3_amd64.deb",
+      "sha256": "8f5341aba9fd26a797ff826b4aa4c626fd487ebe2bf659bc8b2cee450ec7f9f2"
+    },
+    "libatomic1": {
+      "version": "10.2.1-6",
+      "filename": "pool/main/g/gcc-10/libatomic1_10.2.1-6_amd64.deb",
+      "sha256": "e8f1d04653698ab185c1144f35f905a1de87571c12ea630b65be669a2823d8c7"
+    },
+    "libmagic1": {
+      "version": "1:5.39-3+deb11u1",
+      "filename": "pool/main/f/file/libmagic1_5.39-3+deb11u1_amd64.deb",
+      "sha256": "6e82526e89e4a7da2e62ec7c08e50038dbdb55bd43b972f38a3bae61848bb8fc"
+    },
+    "libgomp1": {
+      "version": "10.2.1-6",
+      "filename": "pool/main/g/gcc-10/libgomp1_10.2.1-6_amd64.deb",
+      "sha256": "4530c95aefa48e33fd8cf4acbe5c4b559dbe7bdf4c56469986c83a203982cef1"
+    },
+    "libgmp10": {
+      "version": "2:6.2.1+dfsg-1+deb11u1",
+      "filename": "pool/main/g/gmp/libgmp10_6.2.1+dfsg-1+deb11u1_amd64.deb",
+      "sha256": "fc117ccb084a98d25021f7e01e4dfedd414fa2118fdd1e27d2d801d7248aebbc"
+    },
+    "libmpfr6": {
+      "version": "4.1.0-3",
+      "filename": "pool/main/m/mpfr4/libmpfr6_4.1.0-3_amd64.deb",
+      "sha256": "5d26306d12a45a8a03dca473490d56a765b58d61b53146c1c7784903cf59c45d"
+    },
+    "libmpc3": {
+      "version": "1.2.0-1",
+      "filename": "pool/main/m/mpclib3/libmpc3_1.2.0-1_amd64.deb",
+      "sha256": "8ba77ec6878d3f5e9ebec240e9a2a867325ae47c0d728cfcc4c90830f903a3bc"
+    },
+    "libsystemd0": {
+      "version": "247.3-7+deb11u5",
+      "filename": "pool/main/s/systemd/libsystemd0_247.3-7+deb11u5_amd64.deb",
+      "sha256": "b6f43b910f2dff96b50626357712881895891f9559c7fdd62c4b649e400f733d"
+    },
+    "libcap2": {
+      "version": "1:2.44-1",
+      "filename": "pool/main/libc/libcap2/libcap2_2.44-1_amd64.deb",
+      "sha256": "7a3ae3e97d0d403a4c54663c0bb48e9341d98822420a4ab808c6dc8e8474558f"
+    },
+    "libgcrypt20": {
+      "version": "1.8.7-6",
+      "filename": "pool/main/libg/libgcrypt20/libgcrypt20_1.8.7-6_amd64.deb",
+      "sha256": "7a2e0eef8e0c37f03f3a5fcf7102a2e3dc70ba987f696ab71949f9abf36f35ef"
+    },
+    "libgpg-error0": {
+      "version": "1.38-2",
+      "filename": "pool/main/libg/libgpg-error/libgpg-error0_1.38-2_amd64.deb",
+      "sha256": "16a507fb20cc58b5a524a0dc254a9cb1df02e1ce758a2d8abde0bc4a3c9b7c26"
+    },
+    "liblzma5": {
+      "version": "5.2.5-2.1~deb11u1",
+      "filename": "pool/main/x/xz-utils/liblzma5_5.2.5-2.1~deb11u1_amd64.deb",
+      "sha256": "1c79a02415ca5ee7234ac60502fb33ee94fa70b02d1c329a6a14178f8329c435"
+    },
+    "libaudit1": {
+      "version": "1:3.0-2",
+      "filename": "pool/main/a/audit/libaudit1_3.0-2_amd64.deb",
+      "sha256": "e3aa1383e387dc077a1176f7f3cbfdbc084bcc270a8938f598d5cb119773b268"
+    },
+    "libcap-ng0": {
+      "version": "0.7.9-2.2+b1",
+      "filename": "pool/main/libc/libcap-ng/libcap-ng0_0.7.9-2.2+b1_amd64.deb",
+      "sha256": "d34e29769b8ef23e9b9920814afb7905b8ee749db0814e6a8d937ccc4f309830"
+    },
+    "libgnutls30": {
+      "version": "3.7.1-5+deb11u5",
+      "filename": "pool/main/g/gnutls28/libgnutls30_3.7.1-5+deb11u5_amd64.deb",
+      "sha256": "cdfacece6f69c9eeecd509c7c44e1d5b47e09ad5e48f732ae151ded1afce45b4"
+    },
+    "libp11-kit0": {
+      "version": "0.23.22-1",
+      "filename": "pool/main/p/p11-kit/libp11-kit0_0.23.22-1_amd64.deb",
+      "sha256": "bfef5f31ee1c730e56e16bb62cc5ff8372185106c75bf1ed1756c96703019457"
+    },
+    "libidn2-0": {
+      "version": "2.3.0-5",
+      "filename": "pool/main/libi/libidn2/libidn2-0_2.3.0-5_amd64.deb",
+      "sha256": "cb80cd769171537bafbb4a16c12ec427065795946b3415781bc9792e92d60b59"
+    },
+    "libnettle8": {
+      "version": "3.7.3-1",
+      "filename": "pool/main/n/nettle/libnettle8_3.7.3-1_amd64.deb",
+      "sha256": "e4f8ec31ed14518b241eb7b423ad5ed3f4a4e8ac50aae72c9fd475c569582764"
+    },
+    "libhogweed6": {
+      "version": "3.7.3-1",
+      "filename": "pool/main/n/nettle/libhogweed6_3.7.3-1_amd64.deb",
+      "sha256": "6aab2e892cdb2dfba45707601bc6c3b19aa228f70ae5841017f14c3b0ca3d22f"
+    },
+    "libtasn1-6": {
+      "version": "4.16.0-2+deb11u1",
+      "filename": "pool/main/libt/libtasn1-6/libtasn1-6_4.16.0-2+deb11u1_amd64.deb",
+      "sha256": "6ebb579337cdc9d6201237a66578425a7a221db622524354e27c0c1bcb6dd7ca"
+    },
+    "libunistring2": {
+      "version": "0.9.10-4",
+      "filename": "pool/main/libu/libunistring/libunistring2_0.9.10-4_amd64.deb",
+      "sha256": "654433ad02d3a8b05c1683c6c29a224500bf343039c34dcec4e5e9515345e3d4"
+    },
+    "libwrap0": {
+      "version": "7.6.q-31",
+      "filename": "pool/main/t/tcp-wrappers/libwrap0_7.6.q-31_amd64.deb",
+      "sha256": "c6aa9c653857d807cff31682b5158722e8b16eeb3cec443d34d6eba52312e701"
+    },
+    "tzdata": {
+      "version": "2024a-0+deb11u1",
+      "filename": "pool/main/t/tzdata/tzdata_2024a-0+deb11u1_all.deb",
+      "sha256": "13befffb7ee127f569af92d736e30c86c199bbd58f9c3cca0d071ed63e04d003"
+    },
+    "lua-cjson": {
+      "version": "2.1.0+dfsg-2.1",
+      "filename": "pool/main/l/lua-cjson/lua-cjson_2.1.0+dfsg-2.1_amd64.deb",
+      "sha256": "4bdf90fe39c1de756c22c3c52332bc6e694c53645c4059932e2e0917e9f07517"
+    },
+    "lua-bitop": {
+      "version": "1.0.2-5",
+      "filename": "pool/main/l/lua-bitop/lua-bitop_1.0.2-5_amd64.deb",
+      "sha256": "e7a286f04b4fced769b4da574e13a058dac1e6ad23660998643bf1af8a875b1a"
+    },
+    "libbz2-1.0": {
+      "version": "1.0.8-4",
+      "filename": "pool/main/b/bzip2/libbz2-1.0_1.0.8-4_amd64.deb",
+      "sha256": "16e27c3ebd97981e70db3733f899963362748f178a62644df69d1f247e741379"
+    }
+  }
+}

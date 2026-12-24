@@ -1,0 +1,45 @@
+/* Shared control states, including Ant portals rendered outside .context-shell. */
+.wren-accent { color:var(--wren-accent); }
+.ant-tag.wren-role, .ant-tag-processing {
+  color:var(--wren-active);
+  background:var(--wren-selected);
+  border-color:var(--wren-focus);
+}
+.ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):is(:focus-visible,:hover) {
+  background:var(--wren-hover);
+  border-color:var(--wren-hover);
+  color:var(--wren-surface);
+}
+.ant-btn-primary:not(.ant-btn-dangerous):not(:disabled):active {
+  background:var(--wren-active);
+  border-color:var(--wren-active);
+}
+:where(button,a,[role="button"],input[type="radio"]):focus-visible {
+  outline:2px solid var(--wren-accent);
+  outline-offset:2px;
+}
+.ant-btn:not(.ant-btn-dangerous):focus-visible {
+  outline:2px solid var(--wren-accent);
+  outline-offset:2px;
+}
+.ant-modal-content,.ant-popover-inner { border-radius:12px; }
+.ant-modal-header { border-radius:12px 12px 0 0; }
+.ant-table-column-sorter-up.active,.ant-table-column-sorter-down.active,
+.ant-table-filter-trigger.active { color:var(--wren-accent); }
+.ant-pagination-item-active { background:var(--wren-selected); }
+.ant-pagination-item-active a { color:var(--wren-active); }
+.ant-tree .ant-tree-node-content-wrapper.ant-tree-node-selected,
+.ant-select-item-option-selected:not(.ant-select-item-option-disabled),
+.ant-dropdown-menu-item-selected,.ant-menu-item-selected { color:var(--wren-active); background:var(--wren-selected); }
+.ant-alert-info { background:var(--wren-hover-bg); border-color:var(--wren-focus); }
+.ant-alert-info .ant-alert-icon { color:var(--wren-accent); }
+.context-project-picker .context-picker-trigger .anticon { color:var(--wren-ink); font-size:9px; }
+.context-project-picker .context-picker-trigger:is(:hover,[aria-expanded="true"]),
+.settings-sidebar nav button[aria-current="page"]:not(.settings-scope-info) { color:var(--wren-active); }
+.modeling-workspace .react-flow__selection,
+.modeling-workspace .react-flow__nodesselection-rect {
+  background:color-mix(in srgb,var(--wren-accent) 9%,transparent);
+  border-color:var(--wren-accent);
+}
+.modeling-workspace .react-flow__node-default.selected,
+.modeling-workspace .react-flow__node-default:focus { border-color:var(--wren-accent); }

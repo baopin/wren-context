@@ -1,0 +1,140 @@
+// Using in appendData, only for variables defination
+@import '../../node_modules/antd/lib/style/themes/default.less';
+
+@prefix: adm;
+
+// -------- Colors
+// >> Secondary
+@citrus-base: #f58433;
+@citrus-1: #fff9f0;
+@citrus-2: #ffedd9;
+@citrus-3: #ffd9b0;
+@citrus-4: #ffc187;
+@citrus-5: #ffa75e;
+@citrus-6: @citrus-base;
+@citrus-7: #cf6421;
+@citrus-8: #a84713;
+@citrus-9: #822f08;
+@citrus-10: #5c1d05;
+
+// >> Neutral
+@gray-1: #fff;
+@gray-2: #fafafa;
+@gray-3: #f5f5f5;
+@gray-4: #f0f0f0;
+@gray-5: #d9d9d9;
+@gray-6: #bfbfbf;
+@gray-7: #8c8c8c;
+@gray-8: #65676c;
+@gray-9: #434343;
+@gray-10: #262626;
+@gray-11: #1f1f1f;
+@gray-12: #141414;
+@gray-13: #000;
+
+@preset-colors: pink, magenta, red, volcano, orange, yellow, gold, cyan, lime,
+  green, blue, geekblue, purple, citrus, gray;
+
+@black: @gray-13;
+@white: @gray-1;
+
+
+@success-color: @green-6;
+@warning-color: @gold-6;
+@error-color: @red-5;
+
+// Functions
+.make-color-variables(@i: length(@preset-colors)) when (@i > 0) {
+  .make-color-variables(@i - 1);
+  @color: extract(@preset-colors, @i);
+  each(range(1, 10, 1), {
+    @colorVar: '@{color}-@{index}';
+    --@{color}-@{index}: @@colorVar;
+  });
+}
+
+// Header
+@layout-header-height: 20px;
+
+// Components
+@layout-body-background: #fff;
+@layout-header-background: #fff;
+
+@card-background: #fff;
+@breadcrumb-last-item-color: @text-color;
+@table-padding-vertical: 12px;
+@table-header-cell-split-color: transparent;
+
+// Typography
+@typography-title-font-weight: 700;
+@heading-1-size: ceil(@font-size-base * 2.85);
+// @heading-2-size: ceil(@font-size-base * 2.14);
+// @heading-3-size: ceil(@font-size-base * 1.71);
+// @heading-4-size: ceil(@font-size-base * 1.42);
+// @heading-5-size: ceil(@font-size-base * 1.14);
+
+// Avatar
+@avatar-size-xs: 16px;
+@avatar-font-size-xs: 12px;
+
+@tooltip-bg: @gray-10;
+
+// Wren Context theme. Expose the same palette to React and plain CSS in global.less.
+@wren-accent: #24676a;
+@wren-hover: #205c60;
+@wren-active: #164e50;
+@wren-selection: #e8f0ef;
+@wren-hover-bg: #f0f6f5;
+@wren-line: #e3e8eb;
+@wren-control: #c8d7da;
+@wren-focus: #87aeaa;
+@wren-ink: #243842;
+@wren-muted: #546771;
+@wren-subtle: #62757c;
+@wren-page: #f7f9fa;
+
+@primary-color: @wren-accent;
+@primary-1: @wren-selection;
+@primary-2: #d3e7e4;
+@primary-3: #b0d0cc;
+@primary-4: @wren-focus;
+@primary-5: @wren-hover;
+@primary-6: @wren-accent;
+@primary-7: @wren-active;
+@primary-color-hover: @wren-hover;
+@primary-color-active: @wren-active;
+@info-color: @wren-accent;
+@link-color: @wren-accent;
+@link-hover-color: @wren-hover;
+@link-active-color: @wren-active;
+@processing-color: @wren-accent;
+@text-color: @wren-ink;
+@text-color-secondary: @wren-muted;
+@heading-color: @wren-ink;
+@border-color-base: @wren-control;
+@border-color-split: @wren-line;
+@background-color-light: @wren-page;
+@background-color-base: @wren-hover-bg;
+@item-active-bg: @wren-selection;
+@item-hover-bg: @wren-hover-bg;
+@table-header-bg: @wren-page;
+@table-row-hover-bg: @wren-hover-bg;
+@table-selected-row-bg: @wren-selection;
+@select-item-selected-bg: @wren-selection;
+@select-item-active-bg: @wren-hover-bg;
+@tabs-ink-bar-color: @wren-accent;
+@tabs-highlight-color: @wren-accent;
+@tabs-hover-color: @wren-hover;
+@tabs-active-color: @wren-active;
+@btn-primary-bg: @wren-accent;
+@btn-primary-color: @white;
+@btn-primary-shadow: none;
+@btn-text-shadow: none;
+@btn-default-color: @wren-ink;
+@border-radius-base: 8px;
+@border-radius-sm: 6px;
+@outline-color: @wren-accent;
+@input-hover-border-color: @wren-accent;
+@input-placeholder-color: #84959c;
+@disabled-color: #78898e;
+@disabled-bg: #eef3f3;
