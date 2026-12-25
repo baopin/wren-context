@@ -30,7 +30,7 @@ def files():
 
 
 def main():
-    dest = ROOT / "artifacts/wren-context-ui-source.zip"
+    dest = ROOT / "artifacts/wren-context-source.zip"
     dest.parent.mkdir(exist_ok=True)
     hashes = {}
     with tempfile.TemporaryDirectory(dir=dest.parent) as stage:

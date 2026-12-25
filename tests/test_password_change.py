@@ -1,3 +1,4 @@
+import json
 import secrets
 
 import pytest
@@ -61,3 +62,34 @@ def test_throttle():
             assert client.post(PATH,json=body).status_code==400
         assert client.post(PATH,json=body).status_code==429
         assert login(client,u["name"],old).is_success
+
+
+def test_fresh_install_credentials_survive_restart_until_rotated(tmp_path, monkeypatch):
+    from server import password_change
+
+    monkeypatch.delenv("WREN_UI_ADMIN_PASSWORD", raising=False)
+    monkeypatch.setattr(S, "DATA", tmp_path)
+    S.init()
+    path = tmp_path / "bootstrap-admin.json"
+    initial = json.loads(path.read_text())
+    assert path.stat().st_mode & 0o077 == 0
+    S.init()
+    assert json.loads(path.read_text()) == initial
+    name = initial["username"]
+    session, actor = S.login(name, initial["password"])
+    assert actor["role"] == "admin" and S.bootstrap_owner(name)
+    new = secrets.token_urlsafe(20) + "a9X!"
+    password_change.change(actor, session, dict(
+        current_password=initial["password"], new_password=new, confirm_password=new))
+    S.init()
+    assert not path.exists()
+    with pytest.raises(S.Problem) as failure:
+        S.login(name, initial["password"])
+    assert failure.value.status == 401
+    assert S.login(name, new)[1]["id"] == actor["id"]
+    other = tmp_path / "other"
+    other.mkdir()
+    monkeypatch.setattr(S, "DATA", other)
+    S.init()
+    second = json.loads((other / path.name).read_text())
+    assert second["username"] != name and second["password"] != initial["password"]

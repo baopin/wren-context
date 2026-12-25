@@ -6,7 +6,7 @@
 
 |场景|做法|通过条件|
 |---|---|---|
-|首次部署至新 Linux 主机|采用下列 Compose 步骤|新数据路径、健康就绪、首次登录、最小查询|
+|首次部署至新 Linux 主机|克隆后运行 `bash scripts/ops.sh docker`|新数据路径、健康就绪、首次登录、最小查询|
 |已有数据或独立容器|先按[迁移文档](UPGRADE.md#migration-debian)做副本验证|不占用原路径或端口，能退回旧版|
 |联网受限|在可构建的同架构环境制作并验收镜像，离线导入|镜像和源码版本一致，摘要核对通过|
 |本地研发|独立 Linux 账户与专用工作目录，按文末原生流程|自行负责依赖、日志、启停和隔离|
@@ -21,18 +21,23 @@ docker version
 docker compose version
 docker context show
 df -h /srv
-git clone git@github.com:OWNER/wren-context.git wren-context-ui
-cd wren-context-ui
+git clone git@github.com:OWNER/wren-context.git
+cd wren-context
 git rev-parse HEAD
-bash scripts/ops.sh init
+bash scripts/ops.sh docker
+bash scripts/ops.sh credentials
 ```
 
-将 OWNER 换成实际仓库所有者。私有仓库需要已授权的 SSH 身份。克隆前可以执行 `git ls-remote git@github.com:OWNER/wren-context.git HEAD` 核对访问权限和当前提交。若无权访问，先核对 GitHub 账号和仓库授权，不在命令行中拼接令牌。首次试用可用 main，正式切换先检出审核过的提交。编辑 .env，使用未被占用的状态目录和独立镜像标签。Shell 中同名变量可能覆盖 .env，用受控终端核对。项目名是 Compose 识别实例的依据，和镜像标签、目录、端口一起隔离。镜像标签示例为 `wren-context-ui:release-001`。不要用同一标签覆盖回退镜像。
+将 OWNER 换成实际仓库所有者。私有仓库需要已授权的 SSH 身份。克隆前可以执行 `git ls-remote git@github.com:OWNER/wren-context.git HEAD` 核对访问权限和当前提交。若无权访问，先核对 GitHub 账号和仓库授权，不在命令行中拼接令牌。首次试用可用 main，正式切换先检出审核过的提交。默认不需要编辑 .env。首次启动自动创建本地配置，已有配置保持原样。只在私人终端运行 credentials，使用显示的本地账号和密码登录，修改密码后首次凭据失效。账号与 GitHub 账号相互独立。
+
+### 部署参数
+
+首次运行可在 docker 命令前指定下表中的项目名、镜像名、状态根、端口和局域网地址，这些参数会保存到新建的 .env。自定义部署也可用 `bash scripts/ops.sh init` 先生成配置再调整。不要把同一组目录、端口或 Compose 项目名用于多个实例。Shell 中同名变量可能覆盖 .env，用受控终端核对。项目名是 Compose 识别实例的依据，和镜像标签、目录、端口一起隔离。镜像标签示例为 `wren-context:release-001`。不要用同一标签覆盖回退镜像。
 
 |参数|默认值|含义|
 |---|---|---|
-|COMPOSE_PROJECT_NAME、WREN_IMAGE|wren-context-ui、wren-context-ui:local|项目与本地镜像，多个实例分别命名|
-|WREN_STATE_ROOT|/srv/wren-context-ui|仅限独立绝对路径，父目录需存在；不在源码树内|
+|COMPOSE_PROJECT_NAME、WREN_IMAGE|wren-context、wren-context:local|项目与本地镜像，多个实例分别命名|
+|WREN_STATE_ROOT|root 使用 /srv/wren-context，UID 1000 使用 $HOME/.wren-context|仅限独立绝对路径，父目录需存在；不在源码树内|
 |WREN_WEB_PORT、WREN_API_PORT|3018、8018|Web、API 仅回环，需空闲，脚本检查端口范围与重复|
 |WREN_LAN_HOST、WREN_LAN_PORT|空、13018|填本机已配置的私有 IPv4 才开放第二个 Web 入口|
 |WREN_LAN_CLIENT|空|默认同一 /24；填写可缩小到该网段一个客户端|
@@ -40,10 +45,14 @@ bash scripts/ops.sh init
 |WREN_POSTGRES_HOSTS、WREN_MYSQL_HOSTS|空|部署前按实际设置逗号分隔目标白名单，空值不代表拒绝所有连接|
 |WREN_FIRST_VALUE、WREN_REVIEW_LAB|空、0|按内部项目 ID 控制试点，实验能力还需单独授权。不要直接设置通配符|
 
-在空白主机选择一次安装方式。首次联网安装运行 `bash scripts/ops.sh install`，会先检查目录、容器、标签与监听端口，再构建镜像、创建目录并启动。离线安装参见[离线指南](#offline-install)。若初次安装中断，先检查镜像和目录，切勿删除数据重试。以下是手动分步执行的替代流程，无需在 install 后重复运行。
+一键启动优先复用配置指定的本机镜像，缺少时才构建。需要指定已有镜像时，核对版本和摘要后，在全新检出中运行 `WREN_IMAGE=wren-context:release-001 bash scripts/ops.sh docker`，将标签替换为实际名称。启动已有实例会核对检出目录、挂载和镜像。没有对应容器但状态目录非空时会停止，请先核对实例再运行 check 和 up。
+
+### 分步安装（可选）
+
+已一键启动的实例跳过本节。在空白主机先运行 `bash scripts/ops.sh init`。首次联网安装运行 `bash scripts/ops.sh install`，会先检查目录、容器、标签与监听端口，再构建镜像、创建目录并启动。离线安装参见[离线指南](#offline-install)。若初次安装中断，先检查镜像和目录，切勿删除数据重试。以下是手动分步执行的替代流程，无需在 install 后重复运行。
 
 ```bash
-bash scripts/ops.sh doctor
+bash scripts/ops.sh preflight
 bash scripts/ops.sh prepare
 bash scripts/ops.sh check
 bash scripts/ops.sh build
@@ -51,7 +60,7 @@ bash scripts/ops.sh up
 bash scripts/ops.sh status
 ```
 
-prepare 只对空目录执行一次，以 UID 1000 或 root 创建状态根、data、sample-data、backups，权限 0700。若 /srv 不可写，请由管理员预先创建独立空目录并赋给 UID 1000。不要递归调整已有业务目录权限。构建需要 Docker Hub 上的 Node 22.23.5、Python 3.12.16 镜像，以及 Debian、PyPI、npm 软件源。锁文件约束应用依赖，基础镜像与系统软件包仍需发布时记录摘要。
+prepare 只对空目录执行一次，以 UID 1000 或 root 创建状态根、data、sample-data、backups，权限 0700。自定义状态根的父目录需存在且可写。不要递归调整已有业务目录权限。构建需要 Docker Hub 上的 Node 22.23.5、Python 3.12.16 镜像，以及 Debian、PyPI、npm 软件源。锁文件约束应用依赖，基础镜像与系统软件包仍需发布时记录摘要。
 
 访问部署机 http://127.0.0.1:3018/ ，管理员从 `WREN_STATE_ROOT/data/bootstrap-admin.json` 私下读取首次凭据，首次使用后修改密码。其他电脑访问 `http://私网IP:端口/`，不要填远端机器的 127.0.0.1。LAN 开启后另从允许的客户端检查 /api/health 和登录页。使用 HTTP，须由可信网络边界保护。公网访问、反向代理或 TLS 终止须另行设计并验证 Host、Origin、Cookie 与 OAuth 地址。
 
@@ -84,7 +93,7 @@ demo 只在空白测试环境创建一次。原生启动不读取 Compose 的 .e
 
 ## 实例配置
 
-所有命令从仓库根执行。先读[部署参数表](DEPLOYMENT.md)。模板为 [.env.example](../../.env.example)，执行 `bash scripts/ops.sh init` 后编辑 .env，不要把该文件提交。主机上的同名环境变量优先，切换实例时使用干净终端。下面只列需要改的行。
+所有命令从仓库根执行。默认部署无需编辑 .env。仅自定义实例需要核对[部署参数表](#部署参数)和[配置模板](../../.env.example)。不要提交 .env。主机上的同名环境变量优先，切换实例时使用干净终端。下面只列需要改的行。
 
 ### 三种用法
 
@@ -104,7 +113,7 @@ WREN_LAN_CLIENT=192.168.50.30
 
 ```dotenv
 COMPOSE_PROJECT_NAME=wren-sandbox
-WREN_IMAGE=wren-context-ui:sandbox-001
+WREN_IMAGE=wren-context:sandbox-001
 WREN_STATE_ROOT=/srv/wren-sandbox
 WREN_WEB_PORT=13001
 WREN_API_PORT=8019

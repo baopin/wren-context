@@ -31,7 +31,7 @@ test "$(git rev-parse HEAD)" = "$REF"
 bash scripts/ops.sh init
 ```
 
-编辑候选 .env，使用新项目名、新标签和测试端口。先执行 doctor，随后用 `docker compose --env-file .env -f compose.yaml build ui` 仅制备镜像，或按[离线指南](DEPLOYMENT.md#offline-install)加载同一提交的镜像。另记候选 ID。
+编辑候选 .env，使用新项目名、新标签和测试端口。先执行 preflight，随后用 `docker compose --env-file .env -f compose.yaml build ui` 仅制备镜像，或按[离线指南](DEPLOYMENT.md#offline-install)加载同一提交的镜像。另记候选 ID。
 
 ## 3. 从副本验收
 
@@ -87,7 +87,7 @@ bash scripts/ops.sh restore "$ARCHIVE" "$NEW_ROOT"
   export WREN_WEB_PORT=14318 WREN_API_PORT=14818 WREN_LAN_PORT=14319
   export WREN_LAN_HOST='' WREN_LAN_CLIENT='' WREN_MCP_PUBLIC_ORIGIN=''
   export WREN_FIRST_VALUE='' WREN_REVIEW_LAB=0
-  bash scripts/ops.sh doctor
+  bash scripts/ops.sh preflight
   bash scripts/ops.sh check
   trap 'bash scripts/ops.sh stop' EXIT
   bash scripts/ops.sh up

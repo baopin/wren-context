@@ -91,7 +91,7 @@ for name in names:
                 dest = (doc.parent / target).resolve()
                 check(dest.is_relative_to(ROOT) and dest.relative_to(ROOT).as_posix() in names,
                       f"Unpackaged link: {name} -> {url}")
-with zipfile.ZipFile(ROOT / "artifacts/wren-context-ui-source.zip") as z:
+with zipfile.ZipFile(ROOT / "artifacts/wren-context-source.zip") as z:
     index = "SOURCE-MANIFEST.json"
     manifest = json.loads(z.read(index))
     check(set(manifest) == names and set(z.namelist()) == names | {index}

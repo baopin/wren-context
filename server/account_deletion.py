@@ -66,7 +66,7 @@ def delete_account(actor, confirm):
             for run in runs:
                 conn.execute("INSERT OR IGNORE INTO objects VALUES (?,?,NULL,NULL,?)",
                              (CLEANUP_KIND, run["id"], json.dumps({"id": run["id"]})))
-            if actor["name"] == "admin":
+            if storage.bootstrap_owner(actor["name"]):
                 conn.execute("INSERT OR IGNORE INTO objects VALUES (?,?,NULL,NULL,?)",
                              (CLEANUP_KIND, "bootstrap-admin", '{"id":"bootstrap-admin"}'))
         finish_cleanup()

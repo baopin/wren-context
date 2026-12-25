@@ -59,14 +59,25 @@ def init():
         """)
         empty = c.execute("SELECT count(*) FROM users").fetchone()[0] == 0
     if empty:
-        password = os.environ.get("WREN_UI_ADMIN_PASSWORD") or secrets.token_urlsafe(18)
-        user_add("admin", password, "admin")
-        atomic(DATA / "bootstrap-admin.json", json.dumps({"username":"admin","password":password}))
+        preset = os.environ.get("WREN_UI_ADMIN_PASSWORD")
+        # Preserve explicit provisioning. Unattended installs get per-instance credentials.
+        username = "admin" if preset else "owner-" + secrets.token_hex(5)
+        password = preset or secrets.token_urlsafe(18)
+        user_add(username, password, "admin")
+        atomic(DATA / "bootstrap-admin.json", json.dumps({"username":username,"password":password}))
     # A service restart cannot resume an abandoned task safely.
     for r in objects("run"):
         if r["status"] not in ["completed","failed","cancelled","expired"]:
             r.update(status="failed", error={"code":"service_restarted","message":"服务已重启，请重新发起查询"})
             put("run",r,r["owner_id"],r["project_id"])
+
+def bootstrap_owner(name):
+    try:
+        record = json.loads((DATA / "bootstrap-admin.json").read_text(encoding="utf8"))
+        return isinstance(record, dict) and record.get("username") == name
+    except (OSError, ValueError):
+        return False
+
 
 def password_hash(password, salt):
     return hashlib.pbkdf2_hmac("sha256",password.encode(),bytes.fromhex(salt),300000).hex()

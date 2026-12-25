@@ -1,6 +1,6 @@
 # 开发环境与修改流程
 
-相关章节　[Wren Context UI 长期界面约定（2026-12-14）](#ui-style)
+相关章节　[Wren Context 长期界面约定（2026-12-14）](#ui-style)
 
 ## 建立独立环境
 
@@ -38,7 +38,7 @@ export WREN_LAN_HOST='' WREN_LAN_CLIENT=''
 
 <a id="ui-style"></a>
 
-### Wren Context UI 长期界面约定（2026-12-14）
+### Wren Context 长期界面约定（2026-12-14）
 
 后续所有新增和修改的 UI 都必须沿用 Wren Context 首页标志、组织徽标和首页选中态的青色风格。采用共享主题，详见 docs/development/DEVELOPMENT.md。覆盖设置及全部子页、新建组织、新建项目、首页、建模、知识、API、数据连接、弹窗、下拉菜单及所有交互状态。禁止引入默认蓝色主题或单独用页面色覆盖。保留危险/警告/成功等语义、图表分类色和数据源品牌标志。交付前运行 python scripts/check_ui_theme.py 和 Chrome + Playwright 核验。
 

@@ -3,6 +3,7 @@ import datetime
 import ipaddress
 import json
 import os
+import re
 import socket
 from urllib.parse import urlsplit
 from pathlib import Path
@@ -35,10 +36,47 @@ def directory(path, create=False):
             path.stat().st_mode & 0o777 == 0o700, f"Expected a UID 1000 directory with mode 0700: {path}")
 
 
+def initialize():
+    path = ROOT / ".env"
+    require(not path.is_symlink(), "Refusing a symlinked .env")
+    if path.exists():
+        require(path.is_file(), "Expected a regular .env file")
+        print("Existing .env preserved.")
+        return
+    # Save only deployment parameters, never the caller's full environment.
+    settings = ("COMPOSE_PROJECT_NAME", "WREN_IMAGE", "WREN_STATE_ROOT",
+                "WREN_WEB_PORT", "WREN_API_PORT", "WREN_LAN_PORT", "WREN_LAN_HOST", "WREN_LAN_CLIENT")
+    values = {k: os.environ[k] for k in settings if k in os.environ}
+    if os.getuid() == 1000:
+        values.setdefault("WREN_STATE_ROOT", str(Path.home() / ".wren-context"))
+    template = (ROOT / ".env.example").read_text(encoding="utf8")
+    for key, value in values.items():
+        require(re.fullmatch(r"[A-Za-z0-9_./:@+-]*", value), f"Unsupported characters in {key}")
+        template = re.sub(rf"^{key}=.*$", f"{key}={value}", template, flags=re.M)
+    with path.open("x", encoding="utf8") as f:
+        f.write(template)
+    print("Created local .env (0600).")
+
+
+def show_login(data):
+    require(sys.stdout.isatty(), "Run credentials in a private interactive terminal, without redirection.")
+    path = data / "bootstrap-admin.json"
+    require(path.is_file() and not path.is_symlink(), "Use your existing account. Initial credentials unavailable.")
+    st = path.stat()
+    require(st.st_uid == 1000 and not st.st_mode & 0o077, "Unsafe credential file permissions")
+    info = json.loads(path.read_text(encoding="utf8"))
+    print("First login only. Change the password after signing in.")
+    print("Username:", info["username"])
+    print("Password:", info["password"])
+
+
 def main():
     os.chdir(ROOT)
     os.umask(0o077)
     action = sys.argv[1]
+    if action == "init":
+        initialize()
+        return
     cfg = json.loads(subprocess.check_output(DC + ["config", "--format", "json"]))
     svc = cfg["services"]["ui"]
     env = svc["environment"]
@@ -62,7 +100,23 @@ def main():
     if client:
         require(host and ipaddress.IPv4Address(client) in ipaddress.ip_network(host + "/24", strict=False),
                 "Client must be on the LAN /24")
-    if action in ("doctor", "preinstall"):
+    if action == "plan":
+        ids = subprocess.check_output(DC + ["ps", "-a", "-q", "ui"], text=True).split()
+        if not ids and (not root.exists() or (root.is_dir() and not any(root.iterdir()))):
+            print("fresh")
+            return
+        require(len(ids) == 1, "Existing state or ambiguous project. Verify the instance before check and up.")
+        # A new checkout must never replace a different instance with the same Compose name.
+        current = json.loads(subprocess.check_output(["docker", "inspect", ids[0]]))[0]
+        labels = current["Config"]["Labels"]
+        require(labels.get("com.docker.compose.project.working_dir") == str(ROOT)
+                and any(m["Source"] == m["Destination"] == str(data) for m in current["Mounts"]),
+                "Compose project belongs to a different checkout or data directory")
+        local = subprocess.check_output(["docker", "image", "inspect", "--format", "{{.Id}}", svc["image"]], text=True)
+        require(current["Image"] == local.strip(), "Image changed. Review the upgrade procedure before switching.")
+        print("existing")
+        return
+    if action in ("preflight", "preinstall"):
         if action == "preinstall":
             require(os.getuid() in (0, 1000), "Run as UID 1000 or root")
             require(root.parent.is_dir() and os.access(root.parent if not root.exists() else root, os.W_OK),
@@ -91,6 +145,18 @@ def main():
             directory(root / name, True)
     for path in (root, data, root / "sample-data", root / "backups"):
         directory(path)
+    if action == "welcome":
+        print(f"Open http://127.0.0.1:{ports[0]}/ on the Docker host.")
+        if host:
+            print(f"LAN: http://{host}:{ports[2]}/")
+        if (data / "bootstrap-admin.json").is_file():
+            print("First login: bash scripts/ops.sh credentials")
+        else:
+            print("Sign in with your existing account.")
+        return
+    if action == "credentials":
+        show_login(data)
+        return
     if action in ("prepare", "check"):
         print("Configuration and directory permissions OK:", cfg["name"], root)
         return

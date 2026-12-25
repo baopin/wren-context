@@ -4,16 +4,30 @@ cd "$(dirname "$0")/.."
 umask 077
 dc=(docker compose --env-file .env -f compose.yaml)
 action=${1:-status}
-if [[ "$action" == init ]]; then
-    if [[ ! -e .env && ! -L .env ]]; then
-        (set -o noclobber; cat .env.example >.env)
-    fi
-    echo 'Review .env before running prepare. No state has been created.'
-    exit 0
+if [[ "$action" == docker || "$action" == init ]]; then
+    [[ $# == 1 ]] || { echo "Usage: bash scripts/ops.sh $action" >&2; exit 2; }
+    python3 scripts/ops.py init
+    if [[ "$action" == init ]]; then exit 0; fi
 fi
-[[ -f .env ]] || { echo 'Run bash scripts/ops.sh init first.' >&2; exit 2; }
+[[ -f .env && ! -L .env ]] || { echo 'Use a local .env file or run bash scripts/ops.sh docker.' >&2; exit 2; }
 case "$action" in
-    prepare|check|doctor|backup|restore)
+    docker)
+        plan=$(python3 scripts/ops.py plan)
+        case "$plan" in
+            fresh)
+                image=$("${dc[@]}" config --images)
+                if docker image inspect "$image" >/dev/null 2>&1; then
+                    echo "Reusing local image: $image (no source rebuild)"
+                    bash scripts/ops.sh install --offline
+                else
+                    echo "Building image from this checkout: $image"
+                    bash scripts/ops.sh install
+                fi ;;
+            existing) bash scripts/ops.sh up ;;
+            *) exit 2 ;;
+        esac
+        python3 scripts/ops.py welcome ;;
+    credentials|prepare|check|preflight|backup|restore)
         python3 scripts/ops.py "$@" ;;
     install)
         [[ $# == 1 || ( $# == 2 && "$2" == --offline ) ]] || { echo 'Usage: install [--offline]' >&2; exit 2; }
@@ -52,5 +66,5 @@ case "$action" in
         "${dc[@]}" ps -a
         "${dc[@]}" exec -T ui ./scripts/python scripts/health.py ;;
     logs) "${dc[@]}" logs --tail 60 ui ;;
-    *) echo "Usage: bash scripts/ops.sh init|doctor|install [--offline]|prepare|check|build|up|start|stop|restart|status|logs|backup|restore ARCHIVE NEW_ROOT" >&2; exit 2 ;;
+    *) echo "Usage: bash scripts/ops.sh docker|credentials|init|preflight|install [--offline]|prepare|check|build|up|start|stop|restart|status|logs|backup|restore ARCHIVE NEW_ROOT" >&2; exit 2 ;;
 esac

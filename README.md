@@ -1,10 +1,33 @@
-# Wren Context UI
+# Wren Context
 
 [文档中心](docs/README.md) · [首次使用](docs/user/QUICK_START.md) · [运维](docs/deployment/OPERATIONS.md) · [接口](docs/api/API_REFERENCE.md) · [开发](docs/development/DEVELOPMENT.md) · [变更](CHANGELOG.md)
 
 从数据连接到可复核回答的自托管工作台。业务用户可以先看可用主题、选择问题、核对口径，再查看结果与依据。数据管理员维护连接、模型、关系和权限。无推理模型时先验证连接、建模和手工 SQL。
 
-**当前基线**　2026-12-21 的应用代码，WrenAI Python 0.18.0、wren-core-py 0.8.2、Next.js 15.5.29。前端复用了 Classic 组件。标准拓扑为一个 Linux 容器、一个 API 进程和一个 Web 进程。无需额外启动 Classic、Qdrant 或旧版 Ibis 服务。模型端点、业务数据库、可选样例和运行数据独立管理。
+**当前基线**　WrenAI Python 0.18.0、wren-core-py 0.8.2、Next.js 15.5.29。前端复用了 Classic 组件。标准拓扑为一个 Linux 容器、一个 API 进程和一个 Web 进程。无需额外启动 Classic、Qdrant 或旧版 Ibis 服务。模型端点、业务数据库、可选样例和运行数据独立管理。
+
+## Docker 部署，快速使用
+
+适用于已安装 Git、Bash、Python 3.10+、Docker Engine 和 Compose v2 的 Linux x86_64 主机。用有本机 Docker 权限的用户（UID 1000 或 root）执行。将 `OWNER` 换成仓库所有者。没有配置 GitHub SSH 时，可从仓库的 **Code → HTTPS** 复制克隆地址。
+
+```bash
+git clone git@github.com:OWNER/wren-context.git
+cd wren-context
+bash scripts/ops.sh docker
+```
+
+默认只启动一个应用容器，**无需手动配置 `.env`**。首次启动优先复用本机的 `wren-context:local`，没有该镜像时从当前源码构建，需联网下载依赖。只使用来源可信、版本匹配的镜像。重复执行会保留本实例的配置和数据，不会自动升级。
+
+### 用账号登录
+
+1. 看到 `ready: web, API, storage` 后，在部署机的私人终端执行以下命令。首次账号和随机密码仅保存在部署机，请勿截图、转发或提交。
+
+   `bash scripts/ops.sh credentials`
+
+2. 在**部署机**浏览器打开 [http://127.0.0.1:3018/](http://127.0.0.1:3018/)，输入显示的账号和密码。登录后修改密码并妥善保存，后续使用自己的账号和新密码。
+3. 在新项目导入[三行订单练习](docs/user/QUICK_START.md)，核对合计 290。无需外部模型即可练习 SQL。自然语言问答需要另行[配置模型](docs/user/USER_GUIDE.md#model-configuration)。
+
+**从另一台电脑访问**　默认仅本机可访问。在受信任的私网首次部署时，可将第三条命令换成 `WREN_LAN_HOST=服务器私网IPv4 bash scripts/ops.sh docker`，把等号后的占位文字换为服务器实际私网地址。按输出的 LAN 地址登录，默认端口为 13018，限同一 /24 网段。HTTP 未加密，请勿直接暴露到公网。已有实例和多实例配置见[安装部署](docs/deployment/DEPLOYMENT.md)。
 
 |目标|从这里开始|
 |---|---|
@@ -21,22 +44,26 @@
 
 ## 在空白 Linux 主机上试用
 
-需要 Linux x86_64、Git、Bash、Python 3.10+、Docker Engine 与 Compose v2，执行用户为可操作本机 Docker 的 UID 1000 或 root。先确认有权访问基础镜像及依赖源。已有实例请直接阅读[迁移流程](docs/deployment/UPGRADE.md#migration-debian)。下面的 OWNER 是占位符。用有读取权限的 SSH 身份克隆；拿到源码压缩包可直接解压并从仓库根目录执行 init。
+先安装 Git、Bash、Python 3.10+、Docker Engine 与 Compose v2 插件。脚本不会安装系统组件。用同一账户检查本机 Docker、空闲端口 3018 和 8018，以及基础镜像和依赖源的访问权限。
 
 ```bash
-git clone git@github.com:OWNER/wren-context.git wren-context-ui
-cd wren-context-ui
+git --version
+python3 --version
+docker version
+docker compose version
+docker context show
+```
+
+确认 Docker 服务可用后，按上面的 [Docker 快速部署](#docker-部署快速使用) 克隆、启动并登录。已解压源码的用户直接在源码根目录执行 `bash scripts/ops.sh docker`。想分步检查的新用户也可以在克隆后用以下命令代替一键启动。
+
+```bash
 bash scripts/ops.sh init
-# 编辑 .env，指定新的独立 WREN_STATE_ROOT 和唯一的本地镜像标签
+bash scripts/ops.sh preflight
 bash scripts/ops.sh install
 bash scripts/ops.sh status
 ```
 
-已有经过验证的本地镜像时，将 install 改为 `install --offline`，参见[离线安装](docs/deployment/DEPLOYMENT.md#offline-install)。已有数据目录请用 check 和 up。安装脚本要求本地 Docker 已可用；不安装系统组件。标准 Dockerfile 在空缓存机器上的联网构建尚待验证。
-
-打开部署主机的 http://127.0.0.1:3018/ 。首次凭据由管理员在状态根目录下的 `data/bootstrap-admin.json` 本地读取。远程电脑需要显式启用局域网入口。健康检查只能证明 Web、API 和元数据库响应。登录、样例导入、模型调用、真实库权限须分别验证。默认没有样例文件、模型密钥和旧项目。
-
-首次用户名为 `admin`。后台显示 ready 后，先在新项目导入[三行订单练习](docs/user/QUICK_START.md)核对总额 290，再按[模型配置](docs/user/USER_GUIDE.md#model-configuration)测试自然语言提问。尚未配置模型时可以先使用 SQL。页面截图取自隔离实例，未使用客户数据。
+分步安装时，已导入本地镜像请将 `install` 换成 [`install --offline`](docs/deployment/DEPLOYMENT.md#offline-install)。已有数据或独立容器请先看[迁移流程](docs/deployment/UPGRADE.md#migration-debian)。健康检查不覆盖外部模型和数据库权限。仓库不含业务数据、模型密钥或可选样例包。
 
 ## 日常管理
 

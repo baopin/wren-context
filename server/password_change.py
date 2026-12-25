@@ -46,4 +46,9 @@ def change(actor, session, body):
                    (hashlib.sha256(token.encode()).hexdigest(), uid, csrf, now+86400))
         db.execute("INSERT INTO audit(at,user_id,action,target) VALUES(?,?,?,?)",
                    (now, uid, "password_changed", ""))
+    if S.bootstrap_owner(actor["name"]):
+        try:
+            (S.DATA / "bootstrap-admin.json").unlink(missing_ok=True)
+        except OSError:
+            S.audit(uid, "bootstrap_cleanup_failed", "")
     return token, csrf

@@ -7,7 +7,7 @@ from . import modeling as M
 from . import first_value as FV
 from . import data_setup as DS, password_change, workspace_removal
 
-app=FastAPI(title="Wren Context UI",version="1.0.0")
+app=FastAPI(title="Wren Context",version="1.0.0")
 from .mcp_routes import router as mcp_router
 app.include_router(mcp_router)
 from .middleware import BodyLimitMiddleware
@@ -1641,9 +1641,9 @@ def save_retention(req:Request,body:dict=Body(...)):
 @app.get('/api/source')
 def corresponding_source():
     from fastapi.responses import FileResponse
-    archive=S.ROOT/'artifacts/wren-context-ui-source.zip'
+    archive=S.ROOT/'artifacts/wren-context-source.zip'
     if not archive.is_file():raise S.Problem('对应源码包尚未构建，请由管理员运行 scripts/package_source.py',503)
-    return FileResponse(archive,filename='wren-context-ui-source.zip',media_type='application/zip')
+    return FileResponse(archive,filename='wren-context-source.zip',media_type='application/zip')
 
 @app.get("/api/legal")
 def legal(req:Request):
@@ -1654,7 +1654,7 @@ def legal(req:Request):
 def corresponding_source(req:Request):
     user(req)
     from fastapi.responses import FileResponse
-    archive=S.ROOT/"artifacts/wren-context-ui-source.zip"
+    archive=S.ROOT/"artifacts/wren-context-source.zip"
     if not archive.is_file():raise S.Problem("源码包尚未生成，请运行 scripts/package_source.py",503)
     return FileResponse(archive,media_type="application/zip",filename=archive.name)
 

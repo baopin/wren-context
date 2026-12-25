@@ -23,8 +23,8 @@ docker compose --env-file .env.example -f compose.yaml config -q
 先构建待测镜像并确保本机有 PostgreSQL 16 镜像和五套[样例](../deployment/DEPLOYMENT.md#sample-data)。临时 PostgreSQL 的 trust 认证仅供断网测试，禁止切换到宿主网络。测试脚本通过临时数据库容器仅在独立网络命名空间监听回环地址，测试结束停止该容器。必须使用授权的干净样例目录。示例中的镜像名与目录请按实际修改。
 
 ```bash
-WREN_TEST_IMAGE=wren-context-ui:local \
-WREN_TEST_SAMPLES=/srv/wren-context-ui/sample-data \
+WREN_TEST_IMAGE=wren-context:local \
+WREN_TEST_SAMPLES=/srv/wren-context/sample-data \
 bash scripts/test-isolated.sh
 ```
 
@@ -50,7 +50,7 @@ bash scripts/test-isolated.sh
 
 |路径|通过标准|
 |---|---|
-|安装、停机及恢复|doctor 拒绝占用端口；已有数据、容器、旧镜像均不得误装；异目录恢复可登录和对账|
+|安装、停机及恢复|docker 在无 .env 时自动安装、复用本地镜像、重复启动保留数据，credentials 拒绝重定向，改密后旧凭据失效。preflight 拒绝占用端口；已有数据、容器、旧镜像均不得误装；异目录恢复可登录和对账|
 |Chrome 与 Playwright|登录、空项目、上传、返回首页、运行[三行订单练习](../user/QUICK_START.md)，刷新后仍能查询|
 |权限与集成|验证[角色](../user/USER_GUIDE.md#permissions)、[密钥](../api/API_REFERENCE.md)和 [MCP](../api/MCP.md)正反例，拒绝时不能回传旧结果|
 |界面|宽屏、窄屏、侧栏展开与收起，操作按钮、弹窗与危险语义符合[界面规范](../development/DEVELOPMENT.md#ui-style)|
@@ -73,13 +73,13 @@ bash scripts/test-isolated.sh
 
 ```bash
 cd artifacts
-sha256sum wren-context-ui-source.zip wren-context-ui-debian-source.tar.gz > SHA256SUMS
+sha256sum wren-context-source.zip wren-context-debian-source.tar.gz > SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
 
 ### 发布与切换
 
-- [ ] 核对 GitHub 所有者、私有可见性、成员权限和预期远端。批准后推送，使用另一空目录从远端克隆，核对提交号与树号。仅限审核过的版本打标签。
+- [ ] 核对 GitHub 所有者、预期可见性、成员权限和预期远端。批准后推送，使用另一空目录从远端克隆，核对提交号与树号。仅限审核过的版本打标签。
 - [ ] 记录目标平台、镜像 ID、提交、校验值、配置差异与运行范围。保留原镜像和[已验证的恢复副本](../deployment/UPGRADE.md#backup-restore)。
 - [ ] 核对业务验收、维护窗口、回退负责人和可接受损失。未放行的功能保持关闭。按[升级步骤](../deployment/UPGRADE.md)切换并从实际入口验证登录、数据和撤权。
 - [ ] 观察失败率、任务延迟、磁盘和授权异常。异常时按预案停写并记录决定。补录实际版本、耗时、问题和遗留项。
