@@ -14,11 +14,11 @@ python3 scripts/package_source.py
 python3 scripts/check_release.py
 ```
 
-确认暂存路径与清单一致，复查内容、版权来源、敏感信息及作者身份。通过后首次提交，远端地址中的 OWNER 要替换为实际所有者。若远端已有提交，停止并查清来源，禁止强推。
+确认暂存路径与清单一致，复查内容、版权来源、敏感信息及作者身份。通过后首次提交，请核实 HTTPS 远端地址，维护自己的副本时替换目标仓库。若远端已有提交，停止并查清来源，禁止强推。
 
 ```bash
 git commit -m "Import verified Wren Context baseline and deployment guides"
-git remote add origin git@github.com:OWNER/wren-context.git
+git remote add origin https://github.com/baopin/wren-context.git
 git remote -v
 git ls-remote origin
 git push -u origin main

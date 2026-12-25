@@ -1,5 +1,6 @@
 services:
   ui:
+    container_name: "${COMPOSE_PROJECT_NAME:-wren-context}-1"
     image: ${WREN_IMAGE:?set WREN_IMAGE in .env}
     build:
       context: .
@@ -14,7 +15,7 @@ services:
       WREN_WEB_PORT: "${WREN_WEB_PORT:-3018}"
       WREN_API_PORT: "${WREN_API_PORT:-8018}"
       WREN_LAN_HOST: "${WREN_LAN_HOST:-}"
-      WREN_LAN_PORT: "${WREN_LAN_PORT:-13018}"
+      WREN_LAN_PORT: "${WREN_LAN_PORT:-3018}"
       WREN_LAN_CLIENT: "${WREN_LAN_CLIENT:-}"
       WREN_MCP_PUBLIC_ORIGIN: "${WREN_MCP_PUBLIC_ORIGIN:-}"
       WREN_FIRST_VALUE: "${WREN_FIRST_VALUE:-}"

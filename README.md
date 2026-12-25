@@ -8,15 +8,15 @@
 
 ## Docker 部署，快速使用
 
-适用于已安装 Git、Bash、Python 3.10+、Docker Engine 和 Compose v2 的 Linux x86_64 主机。用有本机 Docker 权限的用户（UID 1000 或 root）执行。将 `OWNER` 换成仓库所有者。没有配置 GitHub SSH 时，可从仓库的 **Code → HTTPS** 复制克隆地址。
+适用于已安装 Git、Bash、Python 3.10+、Docker Engine 和 Compose v2 的 Linux x86_64 主机。用有本机 Docker 权限的用户（UID 1000 或 root）执行。公开仓库可直接通过 HTTPS 克隆，无需配置 SSH 密钥。
 
 ```bash
-git clone git@github.com:OWNER/wren-context.git
+git clone https://github.com/baopin/wren-context.git
 cd wren-context
 bash scripts/ops.sh docker
 ```
 
-默认只启动一个应用容器，**无需手动配置 `.env`**。首次启动优先复用本机的 `wren-context:local`，没有该镜像时从当前源码构建，需联网下载依赖。只使用来源可信、版本匹配的镜像。重复执行会保留本实例的配置和数据，不会自动升级。
+默认只启动一个名为 `wren-context-1` 的应用容器，**无需手动配置 `.env`**。首次启动优先复用本机的 `wren-context:local`，没有该镜像时从当前源码构建，需联网下载依赖。只使用来源可信、版本匹配的镜像。重复执行会保留本实例的配置和数据，不会自动升级。
 
 ### 用账号登录
 
@@ -24,10 +24,12 @@ bash scripts/ops.sh docker
 
    `bash scripts/ops.sh credentials`
 
-2. 在**部署机**浏览器打开 [http://127.0.0.1:3018/](http://127.0.0.1:3018/)，输入显示的账号和密码。登录后修改密码并妥善保存，后续使用自己的账号和新密码。
+2. 在同一局域网的电脑上打开终端 `Open` 后的完整网址（默认 `http://服务器私网IP:3018/`），输入显示的账号和密码。登录后修改密码并妥善保存，后续使用自己的账号和新密码。
 3. 在新项目导入[三行订单练习](docs/user/QUICK_START.md)，核对合计 290。无需外部模型即可练习 SQL。自然语言问答需要另行[配置模型](docs/user/USER_GUIDE.md#model-configuration)。
 
-**从另一台电脑访问**　默认仅本机可访问。在受信任的私网首次部署时，可将第三条命令换成 `WREN_LAN_HOST=服务器私网IPv4 bash scripts/ops.sh docker`，把等号后的占位文字换为服务器实际私网地址。按输出的 LAN 地址登录，默认端口为 13018，限同一 /24 网段。HTTP 未加密，请勿直接暴露到公网。已有实例和多实例配置见[安装部署](docs/deployment/DEPLOYMENT.md)。
+**访问范围**　首次部署会从默认网卡识别服务器私网 IPv4，只允许同一 /24 网段访问。HTTP 未加密，请仅在可信内网使用。无需远程访问时，首次启动改用 `WREN_LAN_HOST='' bash scripts/ops.sh docker`。
+
+如果看到 `Local only`，说明没有启用私网入口。已有配置会保留。请按[部署参数](docs/deployment/DEPLOYMENT.md#部署参数)指定网卡或调整端口，运行 `bash scripts/ops.sh docker` 后使用新输出的网址。
 
 |目标|从这里开始|
 |---|---|
@@ -44,7 +46,7 @@ bash scripts/ops.sh docker
 
 ## 在空白 Linux 主机上试用
 
-先安装 Git、Bash、Python 3.10+、Docker Engine 与 Compose v2 插件。脚本不会安装系统组件。用同一账户检查本机 Docker、空闲端口 3018 和 8018，以及基础镜像和依赖源的访问权限。
+先安装 Git、Bash、iproute2、Python 3.10+、Docker Engine 与 Compose v2 插件。脚本不会安装系统组件。用同一账户检查本机 Docker、空闲端口 3018 和 8018，以及基础镜像和依赖源的访问权限。
 
 ```bash
 git --version

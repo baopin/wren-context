@@ -36,6 +36,40 @@ def directory(path, create=False):
             path.stat().st_mode & 0o777 == 0o700, f"Expected a UID 1000 directory with mode 0700: {path}")
 
 
+PRIVATE_NETWORKS = tuple(ipaddress.ip_network(cidr) for cidr in
+                         ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))
+
+
+def private_address(host):
+    addr = ipaddress.IPv4Address(host)
+    return any(addr in network for network in PRIVATE_NETWORKS)
+
+
+def detect_lan():
+    """Only select an unambiguous private address on the default IPv4 route."""
+    def ip(*args):
+        return json.loads(subprocess.check_output(["ip", "-j", "-4", *args],
+                                                  stderr=subprocess.DEVNULL, timeout=3))
+
+    try:
+        devices = {route["dev"] for route in ip("route", "show", "default")}
+        if len(devices) != 1:
+            return ""
+        device = devices.pop()
+        if device.startswith(("docker", "br-", "veth", "cni", "flannel", "tun", "tap", "wg")):
+            return ""
+        addresses = {a["local"] for link in ip("address", "show", "dev", device)
+                     for a in link["addr_info"] if a["scope"] == "global"
+                     and a["family"] == "inet" and not a.get("secondary")}
+        if len(addresses) == 1:
+            host = addresses.pop()
+            if private_address(host):
+                return host
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError):
+        pass
+    return ""
+
+
 def initialize():
     path = ROOT / ".env"
     require(not path.is_symlink(), "Refusing a symlinked .env")
@@ -47,6 +81,14 @@ def initialize():
     settings = ("COMPOSE_PROJECT_NAME", "WREN_IMAGE", "WREN_STATE_ROOT",
                 "WREN_WEB_PORT", "WREN_API_PORT", "WREN_LAN_PORT", "WREN_LAN_HOST", "WREN_LAN_CLIENT")
     values = {k: os.environ[k] for k in settings if k in os.environ}
+    if "WREN_LAN_HOST" not in values:
+        values["WREN_LAN_HOST"] = detect_lan()
+        if not values["WREN_LAN_HOST"]:
+            print("No unique private IPv4 detected. Local access only. Set WREN_LAN_HOST in .env for LAN access.")
+    if values["WREN_LAN_HOST"]:
+        require(private_address(values["WREN_LAN_HOST"]), "LAN must use a private IPv4 address")
+        print("Private LAN listener (HTTP):", values["WREN_LAN_HOST"])
+    values.setdefault("WREN_LAN_PORT", values.get("WREN_WEB_PORT", "3018"))
     if os.getuid() == 1000:
         values.setdefault("WREN_STATE_ROOT", str(Path.home() / ".wren-context"))
     template = (ROOT / ".env.example").read_text(encoding="utf8")
@@ -84,7 +126,7 @@ def main():
     root = dedicated(data.parent)
     require(data == root / "data", "Unexpected data path")
     ports = [int(env[key]) for key in ("WREN_WEB_PORT", "WREN_API_PORT", "WREN_LAN_PORT")]
-    require(len(set(ports)) == 3 and all(1024 <= p <= 65535 for p in ports), "Invalid or duplicate port")
+    require(ports[1] not in (ports[0], ports[2]) and all(1024 <= p <= 65535 for p in ports), "Invalid or duplicate port")
     host, client = env.get("WREN_LAN_HOST"), env.get("WREN_LAN_CLIENT")
     origin = env.get("WREN_MCP_PUBLIC_ORIGIN")
     if origin:
@@ -94,9 +136,7 @@ def main():
                 and not any(c.isspace() for c in origin)
                 and (parsed.port is None or parsed.port > 0), "MCP requires an HTTPS origin without a path")
     if host:
-        addr = ipaddress.IPv4Address(host)
-        require(any(addr in ipaddress.ip_network(n) for n in
-                    ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")), "LAN must use a private IPv4 address")
+        require(private_address(host), "LAN must use a private IPv4 address")
     if client:
         require(host and ipaddress.IPv4Address(client) in ipaddress.ip_network(host + "/24", strict=False),
                 "Client must be on the LAN /24")
@@ -116,6 +156,10 @@ def main():
         require(current["Image"] == local.strip(), "Image changed. Review the upgrade procedure before switching.")
         print("existing")
         return
+    if action == "prestart":
+        if subprocess.check_output(DC + ["ps", "-q", "ui"]).strip():
+            return
+        action = "preflight"
     if action in ("preflight", "preinstall"):
         if action == "preinstall":
             require(os.getuid() in (0, 1000), "Run as UID 1000 or root")
@@ -132,6 +176,7 @@ def main():
         for address, port in endpoints:
             with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
                 try:
+                    probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
                     probe.bind((address, port))
                 except OSError as exc:
                     raise SystemExit(f"Cannot bind {address}:{port}: {exc}") from exc
@@ -146,9 +191,11 @@ def main():
     for path in (root, data, root / "sample-data", root / "backups"):
         directory(path)
     if action == "welcome":
-        print(f"Open http://127.0.0.1:{ports[0]}/ on the Docker host.")
         if host:
-            print(f"LAN: http://{host}:{ports[2]}/")
+            print(f"Open http://{host}:{ports[2]}/")
+        else:
+            print(f"Local only: http://localhost:{ports[0]}/ on this server.")
+            print("For LAN access, set WREN_LAN_HOST in .env to a private IPv4 and run bash scripts/ops.sh docker.")
         if (data / "bootstrap-admin.json").is_file():
             print("First login: bash scripts/ops.sh credentials")
         else:

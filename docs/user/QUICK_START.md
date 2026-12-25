@@ -4,7 +4,7 @@
 
 ## 1. 登录并确认项目
 
-首次自行部署请先完成[安装](../deployment/DEPLOYMENT.md)。默认入口只在服务器本机可用，地址为 http://127.0.0.1:3018/ 。管理员在服务器源码目录的私人终端运行 `bash scripts/ops.sh credentials`，使用本机生成的账号和密码登录，随后修改密码。团队用户向管理员获取自己的账号和入口。
+首次自行部署请先完成[安装](../deployment/DEPLOYMENT.md)。同一 /24 网段的用户在浏览器打开启动脚本输出的服务器地址。可用 `bash scripts/ops.sh status` 重新查看。管理员在服务器源码目录的私人终端运行 `bash scripts/ops.sh credentials`，使用本机生成的账号和密码登录，随后修改密码。团队用户向管理员获取自己的账号和入口。
 
 ![登录页，可用管理员提供的账号登录](../images/login.png)
 

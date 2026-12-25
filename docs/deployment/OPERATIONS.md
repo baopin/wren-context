@@ -48,7 +48,7 @@ docker compose --env-file .env -f compose.yaml stats --no-stream
 |文件|职责与前置条件|副作用或检查点|
 |---|---|---|
 |ops.sh、ops.py|Compose 初始化、端口预检、安装、构建、启停、状态、日志、离线备份与恢复|init 不覆盖 .env。install 和 prepare 限新目录，restore 限不存在的目录。stop 有停机影响。见[命令与失败处置](OPERATIONS.md)|
-|health.py|通过 Web 访问健康与首页|只读本机回环；LAN、模型和登录另检|
+|health.py|通过 Web 访问健康与首页|Linux 上核对 Web、API 和已启用的 LAN 监听归属。限单一远程客户端时从该客户端另验 LAN。模型和登录单独验证|
 |install.sh、python|安装锁定依赖，设置 vendor 和运行时路径|联网并写 .venv、前端构建和源码包|
 |container.py、manage.py|容器进程与原生 API、Web 生命周期|写 PID 与日志，使用一致的数据目录及端口|
 |demo.py、smoke.py|建立合成演示并验证按区域汇总|demo 写入项目，限定独立目录；smoke 预期为 90、200|
@@ -87,6 +87,7 @@ tests 下其他 browser-*.cjs、基准脚本和模型题集属于研发工具。
 |---|---|---|
 |clone 拒绝访问|核对仓库所有者、SSH 身份及只读权限|向仓库管理员申请访问，地址中不要携带令牌|
 |Docker Hub 或包源失败|记录失败域名、响应状态和构建步骤|检查获准的网络、证书和软件源，或换已验收的[离线包](DEPLOYMENT.md#offline-install)。不跳过 TLS 验证|
+|显示 Local only|检查 iproute2、默认路由和 .env 的 WREN_LAN_HOST|指定服务器实际私网 IPv4 后执行 docker，使用 Open 后的地址|
 |端口或网卡不可用|停机状态执行 preflight，查看 ss -lnt 和 ip addr|分配新端口或正确网卡，勿停止未知进程|
 |已有状态、标签或容器|核对 compose ps -a、镜像 ID 与目录|已有实例用 check、up。首次失败已建镜像而目录未创建时，核准后可用 install --offline|
 |目录权限失败|检查状态根和三个子目录的属主、权限、挂载|UID 1000、0700。恢复误挂载前先停服务，不对已有目录递归放权|

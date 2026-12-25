@@ -45,7 +45,13 @@ def start():
      if r.status==200:break
    except Exception:time.sleep(1)
   else:stop();raise SystemExit(name+' readiness timeout; see data/logs')
- print(f'Ready: http://127.0.0.1:{WEB_PORT} · credentials: {DATA}/bootstrap-admin.json')
+ ready = subprocess.run([sys.executable, str(ROOT/"scripts/health.py")], env=env)
+ if ready.returncode:
+  stop()
+  raise SystemExit("Listener check failed. Check service ports and data/logs.")
+ lan = os.environ.get("WREN_LAN_HOST")
+ endpoint = f"{lan}:{os.environ.get('WREN_LAN_PORT', '13018')}" if lan else f"localhost:{WEB_PORT}"
+ print(f'Ready: http://{endpoint}/ · credentials: {DATA}/bootstrap-admin.json')
 
 if __name__=='__main__':
  action=sys.argv[1] if len(sys.argv)>1 else 'status'

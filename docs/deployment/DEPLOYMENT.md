@@ -13,7 +13,7 @@
 
 ## 首次部署
 
-以 Linux x86_64、Docker Engine 和 Compose v2 为目标，使用本机 Docker 上下文、主机网络和 Linux 权限。主机包含 Git、Bash、Python 3.10+、可用的 Docker 权限。Compose 需支持 `config --format json`、`up --wait` 和 `--pull never`。不在共享主机上挂载 Docker 套接字给应用。Docker Desktop、远端 Docker 上下文和多副本未验证。
+以 Linux x86_64、Docker Engine 和 Compose v2 为目标，使用本机 Docker 上下文、主机网络和 Linux 权限。主机包含 Git、Bash、iproute2、Python 3.10+、可用的 Docker 权限。Compose 需支持 `config --format json`、`up --wait` 和 `--pull never`。不在共享主机上挂载 Docker 套接字给应用。Docker Desktop、远端 Docker 上下文和多副本未验证。
 
 ```bash
 git --version
@@ -21,14 +21,14 @@ docker version
 docker compose version
 docker context show
 df -h /srv
-git clone git@github.com:OWNER/wren-context.git
+git clone https://github.com/baopin/wren-context.git
 cd wren-context
 git rev-parse HEAD
 bash scripts/ops.sh docker
 bash scripts/ops.sh credentials
 ```
 
-将 OWNER 换成实际仓库所有者。私有仓库需要已授权的 SSH 身份。克隆前可以执行 `git ls-remote git@github.com:OWNER/wren-context.git HEAD` 核对访问权限和当前提交。若无权访问，先核对 GitHub 账号和仓库授权，不在命令行中拼接令牌。首次试用可用 main，正式切换先检出审核过的提交。默认不需要编辑 .env。首次启动自动创建本地配置，已有配置保持原样。只在私人终端运行 credentials，使用显示的本地账号和密码登录，修改密码后首次凭据失效。账号与 GitHub 账号相互独立。
+使用 HTTPS 克隆公开仓库，无须 GitHub 登录或 SSH 密钥。首次试用可用 main，正式切换先检出审核过的提交。默认不需要编辑 .env。首次启动自动创建本地配置，已有配置保持原样。只在私人终端运行 credentials，使用显示的本地账号和密码登录，修改密码后首次凭据失效。账号与 GitHub 账号相互独立。
 
 ### 部署参数
 
@@ -36,10 +36,10 @@ bash scripts/ops.sh credentials
 
 |参数|默认值|含义|
 |---|---|---|
-|COMPOSE_PROJECT_NAME、WREN_IMAGE|wren-context、wren-context:local|项目与本地镜像，多个实例分别命名|
+|COMPOSE_PROJECT_NAME、WREN_IMAGE|wren-context、wren-context:local|容器名为项目名加 `-1`，默认 `wren-context-1`。多个实例分别命名|
 |WREN_STATE_ROOT|root 使用 /srv/wren-context，UID 1000 使用 $HOME/.wren-context|仅限独立绝对路径，父目录需存在；不在源码树内|
-|WREN_WEB_PORT、WREN_API_PORT|3018、8018|Web、API 仅回环，需空闲，脚本检查端口范围与重复|
-|WREN_LAN_HOST、WREN_LAN_PORT|空、13018|填本机已配置的私有 IPv4 才开放第二个 Web 入口|
+|WREN_WEB_PORT、WREN_API_PORT|3018、8018|本机 Web 和内部 API。API 只绑定回环地址，须独立占用空闲端口|
+|WREN_LAN_HOST、WREN_LAN_PORT|自动识别、3018|首次初始化从默认路由网卡选择唯一私网 IPv4。未单独指定局域网端口时沿用 Web 端口，两个监听地址不同|
 |WREN_LAN_CLIENT|空|默认同一 /24；填写可缩小到该网段一个客户端|
 |WREN_MCP_PUBLIC_ORIGIN|空|MCP 默认为回环来源。外部接入需单独部署并验证 HTTPS 来源，参见 [MCP 指南](../api/MCP.md)|
 |WREN_POSTGRES_HOSTS、WREN_MYSQL_HOSTS|空|部署前按实际设置逗号分隔目标白名单，空值不代表拒绝所有连接|
@@ -62,7 +62,7 @@ bash scripts/ops.sh status
 
 prepare 只对空目录执行一次，以 UID 1000 或 root 创建状态根、data、sample-data、backups，权限 0700。自定义状态根的父目录需存在且可写。不要递归调整已有业务目录权限。构建需要 Docker Hub 上的 Node 22.23.5、Python 3.12.16 镜像，以及 Debian、PyPI、npm 软件源。锁文件约束应用依赖，基础镜像与系统软件包仍需发布时记录摘要。
 
-访问部署机 http://127.0.0.1:3018/ ，管理员从 `WREN_STATE_ROOT/data/bootstrap-admin.json` 私下读取首次凭据，首次使用后修改密码。其他电脑访问 `http://私网IP:端口/`，不要填远端机器的 127.0.0.1。LAN 开启后另从允许的客户端检查 /api/health 和登录页。使用 HTTP，须由可信网络边界保护。公网访问、反向代理或 TLS 终止须另行设计并验证 Host、Origin、Cookie 与 OAuth 地址。
+运行 `bash scripts/ops.sh status` 查看实际访问地址。用同网段电脑打开 `Open` 后的网址，在服务器私人终端运行 `bash scripts/ops.sh credentials` 查看首次凭据。首次登录后修改密码。确认浏览器能打开首页和 /api/health，再核对项目与账号。使用 HTTP，须由可信网络边界保护。公网访问、反向代理或 TLS 终止须另行设计并验证 Host、Origin、Cookie 与 OAuth 地址。
 
 ## 验收和日常管理
 
@@ -97,13 +97,13 @@ demo 只在空白测试环境创建一次。原生启动不读取 Compose 的 .e
 
 ### 三种用法
 
-**同机试用。** 默认 Web 在回环 3018，API 在回环 8018。使用 UID 1000 或 root 操作本机 Docker。若 /srv 不可写，可在源码树之外选择当前用户有权限的新目录。父目录需存在，状态根不可是链接。已有空根目录应为 UID 1000、0700。
+**仅限同机试用。** 首次启动用 `WREN_LAN_HOST='' bash scripts/ops.sh docker`，已有实例将 .env 中的 WREN_LAN_HOST、WREN_LAN_CLIENT 留空。重启后仅本机可访问。使用 UID 1000 或 root 操作本机 Docker。若 /srv 不可写，可在源码树之外选择当前用户有权限的新目录。父目录需存在，状态根不可是链接。已有空根目录应为 UID 1000、0700。
 
-**通过其他电脑访问。** 下面的地址仅示例，先由 ip addr 核对本机网卡。把两个地址改为实际私网 IPv4；客户端需与服务端处于同一个 /24。客户端留空时同网段均可访问。明文 HTTP 只限可信隔离网络，不在此传输生产密钥。
+**通过其他电脑访问。** 首次执行 docker 或 init 会检测默认网卡。如果没有唯一可用的私网地址，或已显式留空，脚本显示 Local only。首次启动可直接指定 `WREN_LAN_HOST=服务器私网IP bash scripts/ops.sh docker`，请替换为服务器实际地址。已有 .env 不会自动改写，需要修改时调整其中的下列参数后运行 `bash scripts/ops.sh docker`。下面的地址仅示例，先由 ip addr 核对本机网卡。把两个地址改为实际私网 IPv4；客户端需与服务端处于同一个 /24。客户端留空时同网段均可访问。明文 HTTP 只限可信隔离网络，不在此传输生产密钥。
 
 ```dotenv
 WREN_LAN_HOST=192.168.50.20
-WREN_LAN_PORT=13018
+WREN_LAN_PORT=3018
 WREN_LAN_CLIENT=192.168.50.30
 ```
 

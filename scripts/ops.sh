@@ -26,7 +26,7 @@ case "$action" in
             existing) bash scripts/ops.sh up ;;
             *) exit 2 ;;
         esac
-        python3 scripts/ops.py welcome ;;
+        ;;
     credentials|prepare|check|preflight|backup|restore)
         python3 scripts/ops.py "$@" ;;
     install)
@@ -55,8 +55,10 @@ case "$action" in
         "${dc[@]}" build ui ;;
     up|start)
         python3 scripts/ops.py check
+        python3 scripts/ops.py prestart
         "${dc[@]}" up -d --no-build --pull never --wait --wait-timeout 90 ui
-        "${dc[@]}" exec -T ui ./scripts/python scripts/health.py ;;
+        "${dc[@]}" exec -T ui ./scripts/python - < scripts/health.py
+        python3 scripts/ops.py welcome ;;
     restart)
         python3 scripts/ops.py check
         "${dc[@]}" stop ui
@@ -64,7 +66,8 @@ case "$action" in
     stop) "${dc[@]}" stop ui ;;
     status)
         "${dc[@]}" ps -a
-        "${dc[@]}" exec -T ui ./scripts/python scripts/health.py ;;
+        "${dc[@]}" exec -T ui ./scripts/python - < scripts/health.py
+        python3 scripts/ops.py welcome ;;
     logs) "${dc[@]}" logs --tail 60 ui ;;
     *) echo "Usage: bash scripts/ops.sh docker|credentials|init|preflight|install [--offline]|prepare|check|build|up|start|stop|restart|status|logs|backup|restore ARCHIVE NEW_ROOT" >&2; exit 2 ;;
 esac

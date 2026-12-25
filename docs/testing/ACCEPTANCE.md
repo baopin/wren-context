@@ -50,7 +50,7 @@ bash scripts/test-isolated.sh
 
 |路径|通过标准|
 |---|---|
-|安装、停机及恢复|docker 在无 .env 时自动安装、复用本地镜像、重复启动保留数据，credentials 拒绝重定向，改密后旧凭据失效。preflight 拒绝占用端口；已有数据、容器、旧镜像均不得误装；异目录恢复可登录和对账|
+|安装、停机及恢复|docker 在无 .env 时自动安装、复用本地镜像、重复启动保留数据，credentials 拒绝重定向，改密后旧凭据失效。同网段浏览器按终端网址登录，验证容器名、重复启动及仅本机模式。监听归属不符时健康检查失败，preflight 拒绝占用端口；已有数据、容器、旧镜像均不得误装；异目录恢复可登录和对账|
 |Chrome 与 Playwright|登录、空项目、上传、返回首页、运行[三行订单练习](../user/QUICK_START.md)，刷新后仍能查询|
 |权限与集成|验证[角色](../user/USER_GUIDE.md#permissions)、[密钥](../api/API_REFERENCE.md)和 [MCP](../api/MCP.md)正反例，拒绝时不能回传旧结果|
 |界面|宽屏、窄屏、侧栏展开与收起，操作按钮、弹窗与危险语义符合[界面规范](../development/DEVELOPMENT.md#ui-style)|
