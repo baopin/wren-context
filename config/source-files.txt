@@ -57,7 +57,9 @@ scripts/manage.py
 scripts/ops.py
 scripts/ops.sh
 scripts/package_migration.py
+scripts/package_runtime.py
 scripts/package_source.py
+scripts/package_web.cjs
 scripts/postgres-test-setup.sh
 scripts/prepare_samples.py
 scripts/python

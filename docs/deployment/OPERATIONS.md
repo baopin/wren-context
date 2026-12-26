@@ -54,6 +54,7 @@ docker compose --env-file .env -f compose.yaml stats --no-stream
 |demo.py、smoke.py|建立合成演示并验证按区域汇总|demo 写入项目，限定独立目录；smoke 预期为 90、200|
 |prepare_samples.py|按名称准备四套离线样例|另备 Olist，见[样例说明](DEPLOYMENT.md#sample-data)，需要有权使用的输入|
 |backup.py|离线快照与恢复，含文件摘要校验|原生 restore 会重命名原数据目录，应优先使用受保护的 ops 入口|
+|package_runtime.py、package_web.cjs|仅在 Docker 构建阶段运行|从构建目录提取 Python 运行环境、Node 和 Next.js 实际使用的文件，保留自定义 Web 入口。不得在宿主机的业务目录直接运行|
 |package_source.py、check_release.py|按显式清单构建并校验对应源码|在 artifacts 写出 ZIP，检查额外条目、相对链接与需求编号|
 |package_migration.py|生成 Debian 源码 tar.gz，校验归档|不含运行环境、日志、数据库、凭据或样例|
 |check_ui_theme.py|扫描源码与编译样式|需与浏览器实测一起使用|

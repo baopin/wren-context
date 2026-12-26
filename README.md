@@ -2,7 +2,7 @@
 
 **面向业务团队的自托管数据分析工作台。** 连接数据库或上传 CSV，从首页推荐的问题开始，使用自然语言或 SQL 查询数据，再用结果表、图表和原始 SQL 核对答案。
 
-[快速部署](#docker-部署快速使用) · [第一次分析](#第一次分析) · [系统架构](#系统架构) · [使用指南](docs/user/USER_GUIDE.md) · [完整文档](docs/README.md) · [更新日志](CHANGELOG.md)
+[Docker 部署](#docker-部署快速使用) · [物理机部署](#在空白-linux-主机上试用) · [第一次分析](#第一次分析) · [系统架构](#系统架构) · [使用指南](docs/user/USER_GUIDE.md) · [完整文档](docs/README.md) · [更新日志](CHANGELOG.md)
 
 ## 为什么用 Wren Context
 
@@ -19,11 +19,20 @@
 
 首页根据可见的数据结构推荐分析方向。某个地区是否真的异常，需要执行查询后结合样本量判断。
 
+## 选择部署方式
+
+两种方式都从本仓库的源码开始。**选一种即可。**
+
+| 方式 | 适用场景 | 运行方式 |
+| --- | --- | --- |
+| [Docker 部署，快速使用](#docker-部署快速使用) | 已有 Docker，希望简化依赖管理 | 本机构建应用镜像，运行一个容器 |
+| [在空白 Linux 主机上试用](#在空白-linux-主机上试用) | 不使用容器，需要直接管理进程和依赖 | 在宿主机安装 Python 和 Node.js，直接启动 API 与 Web |
+
 ## Docker 部署，快速使用
 
-适用于已安装 Git、Bash、Python 3.10+、iproute2、Docker Engine 和 Compose v2 的 Linux x86_64 主机。使用有本机 Docker 权限的 UID 1000 用户或 root。新机器请先看[在空白 Linux 主机上试用](#在空白-linux-主机上试用)。
+在 Linux x86_64 上安装 Git、Bash、Python 3.10+、iproute2、Docker Engine 及 Compose v2。使用可操作本机 Docker 的 UID 1000 用户或 root。首次构建需要访问基础镜像和软件源。
 
-### 1. 在服务器启动
+**1. 克隆源码，在本机构建并启动**
 
 ```bash
 git clone https://github.com/baopin/wren-context.git
@@ -31,22 +40,81 @@ cd wren-context
 bash scripts/ops.sh docker
 ```
 
-脚本自动创建本地配置，默认启动一个容器 `wren-context-1`，首次使用无需编辑 `.env`。如果本机已有可信且版本匹配的 `wren-context:local`，脚本会直接复用。否则从源码构建，首次构建需要联网下载依赖。
+在干净主机上，脚本会自动生成 `.env`，用仓库的 Dockerfile 构建 `wren-context:local`，再启动容器 `wren-context-1`。无需手工编辑配置，也无需从镜像仓库拉取 Wren Context 成品镜像。
 
-### 2. 获取首次登录凭据
+**2. 登录**
 
-看到 `ready: web, API, storage` 后，在服务器的私人终端执行以下命令。
+看到 `ready: web, API, storage` 后，在服务器的私人终端查看首次账号和随机密码。
 
 ```bash
 bash scripts/ops.sh credentials
 ```
 
-### 3. 在浏览器登录
+用同网段电脑打开终端 `Open` 后的完整网址，输入账号和密码，登录后修改密码。默认私网端口为 `3018`，已有实例沿用原配置。如果输出 `Local only`，请按[部署参数](docs/deployment/DEPLOYMENT.md#部署参数)指定服务器私网 IPv4。
 
-在同一局域网的电脑上打开终端 **`Open` 后的完整网址**，输入上一步显示的账号和密码，首次登录后修改密码。已有实例继续使用原账号。忘记网址时，运行 `bash scripts/ops.sh status`。
+**3. 管理容器**
+
+| 操作 | 在源码目录执行 |
+| --- | --- |
+| 查看状态与访问地址 | `bash scripts/ops.sh status` |
+| 启动或停止 | `bash scripts/ops.sh start` 或 `bash scripts/ops.sh stop` |
+| 重启 | `bash scripts/ops.sh restart` |
+| 查看日志 | `bash scripts/ops.sh logs` |
+| 停机后备份 | `bash scripts/ops.sh backup` |
+
+如果本机已有同名镜像，`docker` 命令会复用它。更新源码后请按[升级指南](docs/deployment/UPGRADE.md)构建新标签并验证，不要覆盖用于回退的镜像。
+
+## 在空白 Linux 主机上试用
+
+**物理机原生部署，不使用 Docker。** 以下以 Debian 系的 Linux x86_64 主机为例。系统依赖由管理员安装，后续用普通用户在同一个 Bash 终端内操作。
+
+**1. 准备系统环境**
+
+安装 Python 3.12（含 `venv` 和 pip）、Node.js 22 及 npm。若系统自带不同版本，请并行安装所需版本，保留系统 Python。再安装编译工具和数据库驱动。
+
+```bash
+sudo apt-get update
+sudo apt-get install -y git ca-certificates build-essential pkg-config \
+  default-libmysqlclient-dev unixodbc tdsodbc
+python3.12 --version
+node --version
+npm --version
+```
+
+**2. 克隆源码并安装依赖**
+
+```bash
+git clone https://github.com/baopin/wren-context.git
+cd wren-context
+bash scripts/install.sh
+```
+
+安装脚本创建独立的 `.venv`，按锁文件安装 Python 和前端依赖，编译页面并校验源码包。
+
+**3. 启动原生进程**
+
+```bash
+export WREN_UI_DATA="$HOME/.local/share/wren-context-native"
+mkdir -p -m 700 "$WREN_UI_DATA"
+export WREN_WEB_PORT=3018 WREN_API_PORT=8018
+read -rp "服务器私网 IPv4（仅本机访问请回车）: " WREN_LAN_HOST
+export WREN_LAN_HOST WREN_LAN_PORT=13018
+./scripts/python scripts/manage.py start
+./scripts/python scripts/health.py
+```
+
+**4. 登录和停止**
+
+打开启动输出中 `Ready` 后的网址。指定私网地址后，其他电脑使用服务器私网 IP 和端口 `13018`。留空时只能在部署机本地访问。首次登录前，在私人终端查看本机生成的凭据。
+
+```bash
+cat "$WREN_UI_DATA/bootstrap-admin.json"
+```
+
+登录后修改密码。用 `./scripts/python scripts/manage.py status` 查看进程，结束试用时运行 `./scripts/python scripts/manage.py stop`。重新打开终端后，请先进入源码目录并恢复上面的环境变量。原生进程不读取 Compose 的 `.env`。
 
 > [!IMPORTANT]
-> 默认使用服务器私网 IPv4 和端口 `3018`，已有实例沿用原配置。局域网入口使用 HTTP，默认仅允许同一 `/24` 网段访问，请仅在可信内网使用。若显示 `Local only`，请按[部署参数](docs/deployment/DEPLOYMENT.md#部署参数)指定网卡。仅需本机访问时，首次启动可用 `WREN_LAN_HOST='' bash scripts/ops.sh docker`。
+> 两种方式的局域网入口均使用 HTTP，默认限制在同一 `/24` 网段。请仅在可信内网使用，不要将凭据、数据目录或备份提交到仓库。多个实例必须分开配置端口和数据目录。
 
 ## 第一次分析
 
@@ -83,12 +151,12 @@ ORDER BY region;
 
 ## 系统架构
 
-Wren Context 采用单机、单应用容器部署。浏览器通过同一入口访问页面和 API。应用容器内同时运行 Next.js 和 FastAPI，查询任务由独立工作进程执行。
+两种部署方式使用相同的请求流程。Docker 将 Web 和 API 放在一个容器中，原生部署由宿主机直接运行这两个进程。浏览器通过同一入口访问页面和 API，独立的工作进程执行查询。
 
 ```mermaid
 flowchart TD
     browser["浏览器 · API 客户端 · MCP 客户端"] --> web
-    subgraph app["wren-context-1 · 应用容器"]
+    subgraph app["Wren Context · 应用进程"]
         web["Next.js · 页面与请求转发"] --> api["FastAPI · 登录、权限与任务管理"]
         api --> worker["查询进程 · Wren Python / DuckDB"]
     end
@@ -104,39 +172,9 @@ flowchart TD
 | [应用后端](server/app.py) | 校验用户的项目权限，加载已发布的模型与知识，管理查询计划、审批和执行记录。 |
 | [查询引擎](vendor/wren/__init__.py) | 结合数据模型处理查询，通过 DuckDB 或对应连接器访问数据。业务数据库由使用方独立管理。 |
 | 推理与嵌入 | 自然语言问答需要推理模型。嵌入模型用于知识语义检索，可选配，无需单独部署向量数据库。接入外部服务前请核对数据发送范围。 |
-| [持久化存储](docs/development/ARCHITECTURE.md#存储与恢复单元) | 账号、项目、连接信息和运行结果保存在容器外的独立目录。每个实例独占一份数据目录。 |
+| [持久化存储](docs/development/ARCHITECTURE.md#存储与恢复单元) | 账号、项目、连接信息和运行结果由宿主机的独立数据目录保存。每个实例独占一份数据目录。 |
 
 查看[完整架构设计](docs/development/ARCHITECTURE.md)，了解请求流程、存储位置及部署限制。产品目标与当前验证范围分别见[需求文档](docs/product/PRD.md)和[实施状态](docs/product/IMPLEMENTATION-STATUS.md)。
-
-## 在空白 Linux 主机上试用
-
-先安装 Git、Bash、Python 3.10+、iproute2、Docker Engine 及 Compose v2 插件。应用脚本不会安装这些系统组件。用计划部署的账号检查环境。
-
-```bash
-git --version
-python3 --version
-ip -4 route show default
-docker version
-docker compose version
-docker context show
-```
-
-确认 Docker 服务可用、上下文指向本机，默认端口 `3018` 和 `8018` 空闲，再按[快速部署](#docker-部署快速使用)执行。无法访问依赖源时请使用[离线安装](docs/deployment/DEPLOYMENT.md#offline-install)。已有数据的服务器请先阅读[迁移与回退](docs/deployment/UPGRADE.md#migration-debian)。
-
-## 日常运维
-
-在仓库根目录按需选择命令。
-
-| 操作 | 命令 |
-| --- | --- |
-| 查看状态和访问地址 | `bash scripts/ops.sh status` |
-| 启动已有实例 | `bash scripts/ops.sh start` |
-| 停止服务 | `bash scripts/ops.sh stop` |
-| 重启服务 | `bash scripts/ops.sh restart` |
-| 查看近期日志 | `bash scripts/ops.sh logs` |
-| 停机后备份 | `bash scripts/ops.sh backup` |
-
-拉取新代码或重启容器不会自动更新已有镜像。升级前请备份并按[升级指南](docs/deployment/UPGRADE.md)构建、验证和切换新版本。备份可能包含连接凭据和查询结果，请加密保管。
 
 ## 开发与贡献
 

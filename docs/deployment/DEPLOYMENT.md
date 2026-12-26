@@ -2,6 +2,12 @@
 
 相关章节　[实例配置](#configuration) · [离线安装](#offline-install) · [示例数据集](#sample-data)
 
+## 镜像与运行环境
+
+Dockerfile 分阶段安装依赖、编译前端和组装运行镜像。最终镜像保留 Python、Node、数据库驱动、自定义 Web 入口和对应源码包。编译器、npm、前端构建缓存和未使用的前端包留在构建阶段。构建缓存和历史镜像仍可能占用宿主机磁盘。
+
+升级现有实例时请按[升级指南](UPGRADE.md)构建新标签并保留旧标签。直接重复执行 docker 命令会复用已有镜像。比较相同平台的镜像大小可使用 `docker image inspect --format '{{.Size}}' 镜像标签`，结果以字节计，不代表网络传输大小。升级 Next.js 或数据库驱动后，重新核验页面路由、静态资源、查询与对应源码下载。
+
 ## 选择安装路径
 
 |场景|做法|通过条件|
@@ -99,12 +105,12 @@ demo 只在空白测试环境创建一次。原生启动不读取 Compose 的 .e
 
 **仅限同机试用。** 首次启动用 `WREN_LAN_HOST='' bash scripts/ops.sh docker`，已有实例将 .env 中的 WREN_LAN_HOST、WREN_LAN_CLIENT 留空。重启后仅本机可访问。使用 UID 1000 或 root 操作本机 Docker。若 /srv 不可写，可在源码树之外选择当前用户有权限的新目录。父目录需存在，状态根不可是链接。已有空根目录应为 UID 1000、0700。
 
-**通过其他电脑访问。** 首次执行 docker 或 init 会检测默认网卡。如果没有唯一可用的私网地址，或已显式留空，脚本显示 Local only。首次启动可直接指定 `WREN_LAN_HOST=服务器私网IP bash scripts/ops.sh docker`，请替换为服务器实际地址。已有 .env 不会自动改写，需要修改时调整其中的下列参数后运行 `bash scripts/ops.sh docker`。下面的地址仅示例，先由 ip addr 核对本机网卡。把两个地址改为实际私网 IPv4；客户端需与服务端处于同一个 /24。客户端留空时同网段均可访问。明文 HTTP 只限可信隔离网络，不在此传输生产密钥。
+**通过其他电脑访问。** 首次执行 docker 或 init 会检测默认网卡。如果没有唯一可用的私网地址，或已显式留空，脚本显示 Local only。首次启动可直接指定 `WREN_LAN_HOST=服务器私网IP bash scripts/ops.sh docker`，请替换为服务器实际地址。已有 .env 不会自动改写，需要修改时调整其中的下列参数后运行 `bash scripts/ops.sh docker`。先用 `ip addr` 核对本机网卡。将下方占位符连同尖括号替换为实际私网 IPv4。客户端需与服务端处于同一个 /24。客户端留空时同网段均可访问。明文 HTTP 只限可信隔离网络，不在此传输生产密钥。
 
 ```dotenv
-WREN_LAN_HOST=192.168.50.20
+WREN_LAN_HOST=<服务器私网IPv4>
 WREN_LAN_PORT=3018
-WREN_LAN_CLIENT=192.168.50.30
+WREN_LAN_CLIENT=<客户端私网IPv4>
 ```
 
 在允许的客户端用服务端实际 IP 和 LAN 端口打开根路径。不要使用客户端自己的 localhost。远程 MCP 需另外满足[来源与授权](../api/MCP.md)。
