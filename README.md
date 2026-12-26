@@ -32,6 +32,8 @@
 
 在 Linux x86_64 上安装 Git、Bash、Python 3.10+、iproute2、Docker Engine 及 Compose v2。使用可操作本机 Docker 的 UID 1000 用户或 root。首次构建需要访问基础镜像和软件源。
 
+如果服务器需要代理，请先确认 Docker 守护进程能通过代理拉取基础镜像，并在当前终端导出 `HTTP_PROXY` 和 `HTTPS_PROXY`。脚本会把代理传给构建步骤。使用本机回环代理时，构建过程使用宿主机网络，请只构建可信源码。无需把代理写进项目的 `.env`。
+
 **1. 克隆源码，在本机构建并启动**
 
 ```bash

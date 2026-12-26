@@ -7,7 +7,7 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 WORKDIR /app
 RUN apt-get -o Acquire::Retries=0 update && apt-get install -y --no-install-recommends build-essential pkg-config default-libmysqlclient-dev unixodbc tdsodbc && apt-get clean
 COPY requirements.lock requirements.lock
-RUN python -m venv .venv && .venv/bin/pip install --retries 0 -r requirements.lock
+RUN python -m venv .venv && .venv/bin/pip install --no-cache-dir --retries 0 --timeout 150 -r requirements.lock
 COPY web/package.json web/package-lock.json web/
 RUN npm ci --prefix web --legacy-peer-deps --no-audit --no-fund --fetch-retries=0
 
